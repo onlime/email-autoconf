@@ -11,7 +11,7 @@ $ cd email-autoconf
 $ python3 -m venv venv
 $ . venv/bin/activate
 $ pip install -r requirements.txt
-$ export FLASP_APP=server.py FLASK_DEBUG=1 FLASK_RUN_PORT=8443
+$ export FLASK_APP=server.py FLASK_DEBUG=1 FLASK_RUN_PORT=8443
 $ flask run
 ```
 
