@@ -7,6 +7,7 @@ SENTRY_CONFIG = {
     'environment': 'dev'
 }
 
+DB_TYPE = 'mysql'
 DB_HOST = 'db'
 DB_NAME = 'email-autoconf'
 DB_USER = 'email-autoconf'
@@ -14,6 +15,9 @@ DB_PASSWORD = '1234'
 
 SELECT_USERNAME = 'SELECT `dest` FROM `mailmap` WHERE `address` = %a;'
 SELECT_DISPLAY_NAME = 'SELECT `display_name` FROM `mailaccounts` WHERE `username` = %u'
+
+DEFAULT_USERNAME = '%EMAILADDRESS%'
+DEFAULT_DISPLAYNAME = '%EMAILADDRESS%'
 
 IMAP_SERVER = {
     'PORT': 993,
