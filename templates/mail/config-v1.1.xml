@@ -2,9 +2,7 @@
 <clientConfig version="1.1">
     <emailProvider id="{{ email_provider }}">
       <domain>{{ domain }}</domain>
-{% if display_name %}
       <displayName>{{ display_name }}</displayName>
-{% endif %}
       <incomingServer type="imap">
          <hostname>{{ imap_server }}</hostname>
          <port>{{ imap_port }}</port>

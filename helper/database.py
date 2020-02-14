@@ -5,7 +5,7 @@ class Database (object):
     def __init__(self, config: object):
         self.config = config
 
-        if config["DB_TYOE"] == 'mysql':
+        if config["DB_TYPE"] == 'mysql':
             self.connect_mysql()
 
 

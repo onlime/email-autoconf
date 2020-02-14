@@ -7,7 +7,7 @@ SENTRY_CONFIG = {
     'environment': 'dev'
 }
 
-DB_TYPE = 'mysql'
+DB_TYPE = 'mysql1'
 DB_HOST = 'db'
 DB_NAME = 'email-autoconf'
 DB_USER = 'email-autoconf'
@@ -21,21 +21,18 @@ DEFAULT_DISPLAYNAME = '%EMAILADDRESS%'
 
 IMAP_SERVER = {
     'PORT': 993,
-    'hostname': 'imap.onlime.ch',
+    'HOSTNAME': 'imap.onlime.ch',
     'SSL': True,
-    'username': '%u'
 }
 POP3_SERVER = {
     'PORT': 995,
     'hostname': 'pop.onlime.ch',
     'SSL': True,
-    'username': '%u'
 }
 SMTP_SERVER = {
     'PORT': 465,
     'hostname': 'smtp.onlime.ch',
     'SSL': True,
-    'username': '%u'
 }
 
 EMAIL_PROVIDER = 'onlime.ch'
