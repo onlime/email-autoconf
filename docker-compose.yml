@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  db:
+    image: percona:5.7-stretch
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ''
+      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+      MYSQL_DATABASE: email-autoconf
+
+  web:
+    image: email-autoconf
+    depends_on:
+      - db
+    build: .
+    ports:
+      - '8443:8443'
+    restart: always

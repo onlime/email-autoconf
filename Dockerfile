@@ -1,0 +1,31 @@
+FROM python:3.7-buster
+
+## Install percona-server-client (instead of Debian's default-mysql-client)
+## mysql_config_editor is part of libperconaserverclient20-dev package
+RUN wget -O /usr/src/percona-release.deb https://repo.percona.com/apt/percona-release_0.1-6.stretch_all.deb \
+  && dpkg -i /usr/src/percona-release.deb \
+  && apt-get update \
+  && export DEBIAN_FRONTEND=noninteractive \
+  && apt-get install -q -y percona-server-client-5.7 libperconaserverclient20-dev
+
+RUN adduser email-autoconf --home /app --system --disabled-password --group \
+    && chown email-autoconf /app
+
+WORKDIR /app
+
+COPY requirements.txt ./
+
+# turn off Python byte code compiling (__pycache__)
+ENV PYTHONDONTWRITEBYTECODE=1
+
+RUN pip install -r requirements.txt
+
+ADD . /app/
+
+USER email-autoconf
+
+EXPOSE 8443
+
+ENV FLASK_APP=server.py FLASK_DEBUG=1 FLASK_RUN_PORT=8443
+
+CMD [ "/usr/local/bin/flask run --host=0.0.0.0" ]
