@@ -28,4 +28,4 @@ EXPOSE 8443
 
 ENV FLASK_APP=server.py FLASK_DEBUG=1 FLASK_RUN_PORT=8443
 
-CMD [ "/usr/local/bin/flask run --host=0.0.0.0" ]
+CMD [ "/app/docker/start.sh" ]

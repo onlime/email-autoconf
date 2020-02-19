@@ -20,7 +20,7 @@
       </Protocol>
       <Protocol>
         <Type>SMTP</Type>
-        <Server>{{ smtp_server </Server>
+        <Server>{{ smtp_server }}</Server>
         <Port>{{ smtp_port }}</Port>
         <DomainRequired>off</DomainRequired>
         <SPA>off</SPA>

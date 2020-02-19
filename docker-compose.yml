@@ -8,6 +8,8 @@ services:
       MYSQL_ROOT_PASSWORD: ''
       MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
       MYSQL_DATABASE: email-autoconf
+    ports:
+      - '33060:3306'
 
   web:
     image: email-autoconf

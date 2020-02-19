@@ -5,11 +5,14 @@ from flask import request, render_template, make_response
 # Helper
 import flask_helper as flask
 from helper.database import Database
+from helper.views import Views
+from xmltodict import parse
 
 
 app, sentry = flask.create_app()
 
 database = Database(app.config)
+views = Views(app.config)
 
 # Index
 @app.route('/', methods=['GET'])
@@ -41,55 +44,38 @@ def autoconfiguration():
     address = request.args.get('emailaddress')
     domain = address.split('@')[1]
     username = database.get_username(address)
-    display_name = app.config["DEFAULT_DISPLAYNAME"] if app.config["SELECT_DISPLAYNAME"] is None else database.get_displayname(username)
+    display_name = database.get_displayname(address, username)
 
-    return render_template(
-        'mail/config-v1.1.xml',
-        email_provider = email_provider,
-        domain = domain,
-        display_name = display_name,
-        username = username,
-        imap_server = app.config["IMAP_SERVER"]["HOSTNAME"],
-        imap_port = app.config["IMAP_SERVER"]["PORT"],
-        imap_ssl = app.config["IMAP_SERVER"]["SSL"],
-        pop3_server = app.config["POP3_SERVER"]["HOSTNAME"],
-        pop3_port = app.config["POP3_SERVER"]["PORT"],
-        POP3_ssl = app.config["POP3_SERVER"]["SSL"],
-        smtp_server = app.config["SMTP_SERVER"]["HOSTNAME"],
-        smtp_port = app.config["SMTP_SERVER"]["PORT"],
-        smtp_ssl = app.config["SMTP_SERVER"]["SSL"]
-    )
+    response = make_response(views.render_view('mail/config-v1.1.xml', username, display_name, domain))
+    response.headers["Content-Type"] = "application/xml"
+    return response
 
-@app.route('/Autodiscover/Autodiscover.xml', methods=['GET'])
-def autoconfiguration():
+
+@app.route('/Autodiscover/Autodiscover.xml', methods=['POST'])
+def autodiscover():
     """ Outlook Autoconfiguration
     ---
-    get:
-        summary: Shows the Outlook Autoconfiguration XML
+    post:
+        summary: Shows the Outlook Autodiscover XML
         tags:
-            - Autoconfiguration
+            - Autodiscover
         responses:
             200:
-                description: Autoconfiguration XML
+                description: Autodiscover XML
     """
-    address = request.args.get('emailaddress')
+    xml_data = request.data.decode('UTF-8')
+    address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
+    domain = address.split('@')[1]
     username = database.get_username(address)
-    display_name = app.config["DEFAULT_DISPLAYNAME"] if app.config["SELECT_DISPLAYNAME"] is None else database.get_displayname(username)
+    display_name = database.get_displayname(address, username)
 
-    return render_template(
-        'Autodiscover/Autodiscover.xml',
-        display_name = display_name,
-        username = username,
-        imap_server = app.config["IMAP_SERVER"]["HOSTNAME"],
-        imap_port = app.config["IMAP_SERVER"]["PORT"],
-        imap_ssl = app.config["IMAP_SERVER"]["SSL"],
-        smtp_server = app.config["SMTP_SERVER"]["HOSTNAME"],
-        smtp_port = app.config["SMTP_SERVER"]["PORT"],
-        smtp_ssl = app.config["SMTP_SERVER"]["SSL"]
-    )
+    response = make_response(views.render_view('Autodiscover/Autodiscover.xml', username, display_name, domain))
+    response.headers["Content-Type"] = "application/xml"
+    return response
+    
 
 @app.route('/email.mobileconfig', methods=['GET'])
-def autoconfiguration():
+def mobileconf():
     """ Mobile Autoconfiguration
     ---
     get:
@@ -100,20 +86,11 @@ def autoconfiguration():
             200:
                 description: Autoconfiguration XML
     """
-    address = request.args.get('emailaddress')
+    address = request.args.get('email')
+    domain = address.split('@')[1]
     username = database.get_username(address)
-    display_name = app.config["DEFAULT_DISPLAYNAME"] if app.config["SELECT_DISPLAYNAME"] is None else database.get_displayname(username)
+    display_name = database.get_displayname(address, username)
 
-    return render_template(
-        'email.mobileconfig',
-        email_provider = email_provider,
-        display_name = display_name,
-        username = username,
-        display_name = display_name,
-        imap_server = app.config["IMAP_SERVER"]["HOSTNAME"],
-        imap_port = app.config["IMAP_SERVER"]["PORT"],
-        imap_ssl = app.config["IMAP_SERVER"]["SSL"],
-        smtp_server = app.config["SMTP_SERVER"]["HOSTNAME"],
-        smtp_port = app.config["SMTP_SERVER"]["PORT"],
-        smtp_ssl = app.config["SMTP_SERVER"]["SSL"]
-    )
+    response = make_response(views.render_view('email.mobileconfig', username, display_name, domain))
+    response.headers["Content-Type"] = "application/xml"
+    return response

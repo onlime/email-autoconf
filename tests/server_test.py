@@ -1,0 +1,38 @@
+import unittest
+import server
+
+app = server.app
+
+class FlaskBookshelfTests(unittest.TestCase):
+    
+    @classmethod
+    def setUpClass(cls):
+        cls._jwt = None
+
+    @classmethod
+    def tearDownClass(cls):
+        pass
+    
+    def setUp(self):
+        self.client = app.test_client()
+        self.client.testing = True
+
+    def tearDown(self):
+        pass
+
+    def test_index(self):
+        result = self.client.open('/')
+        self.assertRegex(result.data.decode(), 'Index of email-autoconfig')
+        self.assertEqual(result.status_code, 200)
+
+    def test_autodiscover(self):
+        result = self.client.open('/Autodiscover/Autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n<Request>\n<AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a</AcceptableResponseSchema>\n<EMailAddress>testemail@example.com</EMailAddress>\n</Request>\n</Autodiscover>')
+        self.assertRegex(result.data.decode(), 'testemail@example.com')
+
+    def test_autoconfiguration(self):
+        result = self.client.open('/mail/config-v1.1.xml?emailaddress=testaddress@example.com', method='get')
+        self.assertRegex(result.data.decode(), 'testaddress@example.com')
+
+    def test_mobileconf(self):
+        result = self.client.open('/email.mobileconfig?email=testaddress@example.com', method='get')
+        self.assertRegex(result.data.decode(), 'testaddress@example.com')

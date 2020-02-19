@@ -8,3 +8,4 @@ sentry-sdk==0.14.1
 gitpython==3.0.7
 blinker==1.4
 mysql-connector==2.2.9
+xmltodict==0.12.0

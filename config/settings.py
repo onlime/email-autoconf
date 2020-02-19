@@ -1,38 +1,20 @@
-DEBUG = True
-LOG_LEVEL = 'DEBUG'  # CRITICAL / ERROR / WARNING / INFO / DEBUG
-LOG_DIR = '/tmp'
-APPLICATION_LOG = LOG_DIR + '/email-autoconf.log'
 SENTRY_CONFIG = {
     'dsn': 'https://******@sentry.io/1229318',
     'environment': 'dev'
 }
 
-DB_TYPE = 'mysql1'
-DB_HOST = 'db'
-DB_NAME = 'email-autoconf'
-DB_USER = 'email-autoconf'
-DB_PASSWORD = '1234'
+DEBUG = True
+LOG_LEVEL = 'DEBUG'  # CRITICAL / ERROR / WARNING / INFO / DEBUG
+LOG_DIR = '/tmp'
+APPLICATION_LOG = LOG_DIR + '/email-autoconf.log'
 
-SELECT_USERNAME = 'SELECT `dest` FROM `mailmap` WHERE `address` = %a;'
-SELECT_DISPLAY_NAME = 'SELECT `display_name` FROM `mailaccounts` WHERE `username` = %u'
+SELECT_DISPLAY_NAME = None
 
-DEFAULT_USERNAME = '%EMAILADDRESS%'
-DEFAULT_DISPLAYNAME = '%EMAILADDRESS%'
+IMAP_SERVER_PORT = 993
+IMAP_SERVER_SSL = True
 
-IMAP_SERVER = {
-    'PORT': 993,
-    'HOSTNAME': 'imap.onlime.ch',
-    'SSL': True,
-}
-POP3_SERVER = {
-    'PORT': 995,
-    'hostname': 'pop.onlime.ch',
-    'SSL': True,
-}
-SMTP_SERVER = {
-    'PORT': 465,
-    'hostname': 'smtp.onlime.ch',
-    'SSL': True,
-}
+POP3_SERVER_PORT = 995
+POP3_SERVER_SSL = True
 
-EMAIL_PROVIDER = 'onlime.ch'
+SMTP_SERVER_PORT = 465
+SMTP_SERVER_SSL = True
