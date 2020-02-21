@@ -1,11 +1,32 @@
 from flask import render_template
 
 class Views(object):
+    """
+    This object is used to render the views
+
+    Args:
+        config (dict): This is the Flask config object
+
+    Attributes:
+        config (dict): Variable where config is stored
+    """
+
 
     def __init__(self, config: object):
         self.config = config
 
     def render_view(self, view: str, username: str, display_name: str, domain: str):
+        """Renders the given template with the needed variables
+
+        Args:
+            view (str): Path to the template which should be rendered
+            username (str): Username which should be used
+            display_name (str): Display name which should be used
+            domain (str): Domain which should be used
+
+        Returns:
+            object: The rendered template
+        """
         return render_template(
             view,
             email_provider = self.config["EMAIL_PROVIDER"],

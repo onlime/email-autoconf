@@ -9,7 +9,7 @@ from helper.views import Views
 from xmltodict import parse
 
 
-app, sentry = flask.create_app()
+app = flask.create_app()
 
 database = Database(app.config)
 views = Views(app.config)

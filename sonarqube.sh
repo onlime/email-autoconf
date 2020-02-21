@@ -1,0 +1,15 @@
+#!/bin/bash
+
+echo $SONAR_HOST
+
+sonar-scanner \
+    -Dsonar.login="$SONAR_LOGIN" \
+    -Dsonar.projectKey=email-autoconf \
+    -Dsonar.projectName="Email Autoconf" \
+    -Dsonar.host.url="$SONAR_HOST" \
+    -Dsonar.projectBaseDir=/root \
+    -Dsonar.sources=./src \
+    -Dsonar.test.inclusions=**/*_test.py \
+    -Dsonar.exclusions=**/venv/** \
+    -Dsonar.coverage.exclusions=src/openapi.py,src/wsgi.py,src/venv \
+    -Dsonar.python.coverage.reportPath=/root/src/coverage.xml

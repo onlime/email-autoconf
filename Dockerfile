@@ -6,7 +6,7 @@ RUN wget -O /usr/src/percona-release.deb https://repo.percona.com/apt/percona-re
   && dpkg -i /usr/src/percona-release.deb \
   && apt-get update \
   && export DEBIAN_FRONTEND=noninteractive \
-  && apt-get install -q -y percona-server-client-5.7 libperconaserverclient20-dev
+  && apt-get install -q -y percona-server-client-5.7 libperconaserverclient20-dev netcat
 
 RUN adduser email-autoconf --home /app --system --disabled-password --group \
     && chown email-autoconf /app
@@ -15,10 +15,10 @@ WORKDIR /app
 
 COPY requirements.txt ./
 
-# turn off Python byte code compiling (__pycache__)
 ENV PYTHONDONTWRITEBYTECODE=1
 
 RUN pip install -r requirements.txt
+RUN pip install coverage
 
 ADD . /app/
 

@@ -1,6 +1,4 @@
 from os import path
-import sentry_sdk
-from sentry_sdk.integrations.flask import FlaskIntegration
 from git import Repo
 from flask import Flask
 
@@ -8,7 +6,8 @@ def create_app(settings_override=None):
     """
     Create a Flask application using the app factory pattern.
 
-    :return: Flask app
+    Returns:
+        object: Flask app
     """
     app = Flask(__name__, instance_relative_config=True)
 
@@ -20,12 +19,4 @@ def create_app(settings_override=None):
 
     app.logger.setLevel(app.config['LOG_LEVEL'])
 
-    sentry_sdk.init(
-        dsn=app.config['SENTRY_CONFIG']['dsn'],
-        integrations=[FlaskIntegration()],
-        release=Repo(search_parent_directories=True).head.object.hexsha,
-        environment=app.config['SENTRY_CONFIG']['environment']
-    )
-    sentry = sentry_sdk
-
-    return app, sentry
+    return app

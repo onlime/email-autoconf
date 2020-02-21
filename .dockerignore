@@ -1,0 +1,10 @@
+instance/settings.py
+instance/settings.py_example
+.gitlab-ci.yml
+docker-compose.yml
+run-venv.sh
+venv
+.gitignore
+__pycache__
+**/__pycache__
+.vscode
