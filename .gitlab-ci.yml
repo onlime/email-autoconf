@@ -7,7 +7,7 @@ build:
   stage: build
   tags:
     - shell
-  scripts:
+  script:
     - docker-compose build
 
 test:
