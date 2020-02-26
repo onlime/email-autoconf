@@ -24,7 +24,7 @@ class DatabaseTests(unittest.TestCase):
             "SELECT_USERNAME": "SELECT username FROM usertable WHERE address = '%a'",
             "SELECT_DISPLAY_NAME": "SELECT displayname FROM usertable WHERE username = '%u'",
         }
-        self.database = database.Database(config)
+        self.database = database.Database(config, MagicMock())
 
     def test_connect_mysql(self):
         database.connector = MagicMock()
