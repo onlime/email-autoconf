@@ -1,6 +1,5 @@
 # Flask
 from flask import request, render_template, make_response
-#from flask_assets import Environment, Bundle
 
 # Helper
 import flask_helper as flask
