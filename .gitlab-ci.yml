@@ -30,12 +30,12 @@ sonar:
     - docker-compose up -d db
     - docker-compose run -e DB_HOST=db --rm web bash /app/docker/import-database.sh
     - docker-compose run -e DB_HOST=db web bash /app/coverage.sh
-    - docker cp emailautoconf_web_run_1:/tmp/coverage.xml coverage.xml
+    - docker cp emailautoconf_web_run_2:/tmp/coverage.xml coverage.xml
     - sed -i -e 's/\/app/\/root\/src/' coverage.xml
     - docker create --name sonar-scanner -e "SONAR_LOGIN=$SONAR_LOGIN" -e "SONAR_HOST=$SONAR_HOST" --entrypoint="/root/src/sonarqube.sh" newtmitch/sonar-scanner:alpine
     - docker cp $(pwd) sonar-scanner:/root/src
   script:
     - docker container start -a sonar-scanner
   after_script:
-    - docker rm sonar-scanner
     - docker-compose down
+    - docker rm sonar-scanner
