@@ -76,7 +76,7 @@ class Database (object):
             str: The username which matches the address and/or the username
         """
         if self.config["SELECT_DISPLAY_NAME"] is None:
-            self.logger.debug('Fetching desplay name is disabled. Returning "{}" as display name.'.format(address))
+            self.logger.debug('Fetching display name is disabled. Returning "{}" as display name.'.format(address))
             return address
         
         self.logger.debug('Get display name for address "{}" and/or username "{}"'.format(address, username))

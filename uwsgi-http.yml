@@ -1,0 +1,9 @@
+uwsgi:
+  module: wsgi:app
+  master: true
+  processes: 5
+  die-on-term: true
+  http-timeout: 180
+  enable-threads: true
+  reload-mercy: 20
+  worker-reload-mercy: 20

@@ -8,8 +8,10 @@ RUN wget -O /usr/src/percona-release.deb https://repo.percona.com/apt/percona-re
   && export DEBIAN_FRONTEND=noninteractive \
   && apt-get install -q -y percona-server-client-5.7 libperconaserverclient20-dev netcat
 
+RUN touch /var/log/uwsgi-req.log /var/log/uwsgi-err.log
+
 RUN adduser email-autoconf --home /app --system --disabled-password --group \
-    && chown email-autoconf /app
+    && chown email-autoconf /app /var/log/uwsgi-req.log /var/log/uwsgi-err.log
 
 WORKDIR /app
 
