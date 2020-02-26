@@ -1,6 +1,6 @@
 #!/bin/bash
 
 coverage run tests.py
-coverage xml -i
+coverage xml -i -o /tmp/coverage.xml
 
-sed -i -e 's/\/app/\/root\/src/' /app/coverage.xml
+sed -i -e 's/\/app/\/root\/src/' /tmp/coverage.xml
