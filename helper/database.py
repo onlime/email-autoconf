@@ -11,8 +11,9 @@ class Database (object):
         config (dict): Variable where config is stored
     """
 
-    def __init__(self, config: dict):
+    def __init__(self, config: dict, logger: object):
         self.config = config
+        self.logger = logger
 
         if config["DB_TYPE"] == 'mysql':
             self.connect_mysql()
@@ -21,6 +22,7 @@ class Database (object):
     def connect_mysql(self):
         """Connects to the specified MySQL database
         """
+        self.logger.debug('Connecting to MySQL DB "{}" on "{}"'.format(self.config["DB_NAME"], self.config["DB_HOST"]))
         self.db = connector.connect(
             host=self.config["DB_HOST"],
             port=self.config["DB_PORT"],
@@ -50,12 +52,18 @@ class Database (object):
         Returns:
             str: The username which matches the address
         """
+        self.logger.debug('Get username for "{}"'.format(address))
         escaped_address = self.escape_string(address)
         query = self.config["SELECT_USERNAME"].replace('%a', escaped_address)
+        self.logger.debug(query)
         self.cursor.execute(query)
         username = self.cursor.fetchone()
-
-        return address if username is None else username[0]
+        if username is None:
+            self.logger.info('Did not find the username for address "{}". Returning address "{}"'.format(address, address))
+            return address
+        else:
+            self.logger.debug('Found username "{}" for "{}"'.format(username[0], address))
+            return username[0]
 
     def get_displayname(self, address: str, username: str):
         """Gets the display name from the database
@@ -68,12 +76,19 @@ class Database (object):
             str: The username which matches the address and/or the username
         """
         if self.config["SELECT_DISPLAY_NAME"] is None:
+            self.logger.debug('Fetching desplay name is disabled. Returning "{}" as display name.'.format(address))
             return address
         
+        self.logger.debug('Get display name for address "{}" and/or username "{}"'.format(address, username))
         escaped_address = self.escape_string(address)
         query = self.config["SELECT_DISPLAY_NAME"].replace('%u', username).replace('%a', escaped_address)
-        response = self.cursor.execute(query)
+        self.logger.debug(query)
+        self.cursor.execute(query)
 
-        display_name = response.fetchone()[0]
-
-        return address if display_name is None else display_name
+        display_name = self.cursor.fetchone()
+        if display_name is None:
+            self.logger.info('Did not find the display name for address "{}" and/or username "{}". Returning address "{}"'.format(address, username, address))
+            return address
+        else:
+            self.logger.debug('Found display name "{}" for address "{}" and/or username "{}"'.format(display_name[0], address, username))
+            return display_name[0]

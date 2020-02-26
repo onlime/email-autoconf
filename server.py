@@ -11,7 +11,7 @@ from xmltodict import parse
 
 app = flask.create_app()
 
-database = Database(app.config)
+database = Database(app.config, app.logger)
 views = Views(app.config)
 
 # Index
@@ -42,6 +42,8 @@ def autoconfiguration():
                 description: Autoconfiguration XML
     """
     address = request.args.get('emailaddress')
+    if '@' not in address:
+        return 'No address in request.', 400
     domain = address.split('@')[1]
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
@@ -65,6 +67,8 @@ def autodiscover():
     """
     xml_data = request.data.decode('UTF-8')
     address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
+    if '@' not in address:
+        return 'No address in request.', 400
     domain = address.split('@')[1]
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
@@ -87,6 +91,8 @@ def mobileconf():
                 description: Autoconfiguration XML
     """
     address = request.args.get('email')
+    if '@' not in address:
+        return 'No address in request.', 400
     domain = address.split('@')[1]
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
