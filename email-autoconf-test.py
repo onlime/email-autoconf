@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+
+import argparse
+import requests
+import socket
+from subprocess import check_output
+
+class EmailAutoconfClient(object):
+
+    PROTOS = [ 'http', 'https' ]
+
+    def __init__(self, address: str, server: str = None):
+        self.address = address
+        self.domain = address.split('@')[1]
+        self.server = None if server is None else [server]
+
+    def findServers(self, type: str):
+        if type == 'thunderbird':
+            return [
+                'autoconfig.{}'.format(self.domain),
+                '{}/.well-known/autoconfig'.format(self.domain),
+            ]
+        elif type == 'microsoft':
+            servers = []
+            srvEntry = check_output([ 'dig', '+short', '-t', 'SRV', '_autodiscover._tcp.{}'.format(self.domain) ])
+            try:
+                servers.append(srvEntry.split()[3])
+            except:
+                pass
+
+            servers.append('autodiscover.{}'.format(self.domain))
+            servers.append(self.domain)
+            return servers
+        else:
+            raise NotImplementedError
+
+    def doThunderbirdLookup(self):
+        servers = self.findServers('thunderbird') if self.server is None else self.server
+
+        for server in servers:
+            for proto in self.PROTOS:
+                try:
+                    url = '{}://{}/mail/config-v1.1.xml?emailaddress={}'.format(proto, server, self.address)
+                    print('I will try this URL: {}'.format(url))
+                    response = requests.get(url)
+                    if response.status_code == 200:
+                        break
+                except:
+                    response = None
+            if response is not None and response.status_code == 200:
+                break
+
+        if response is not None and response.status_code == 200:
+            print(response.text)
+        else:
+            print('No Thunderbird autoconfig found for {}'.format(self.address))
+        print()
+
+    def doMicrosoftLookup(self):
+        servers = self.findServers('microsoft') if self.server is None else self.server
+
+        request = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/mobilesync/requestschema/2006">
+            <Request>
+                <AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/mobilesync/responseschema/2006</AcceptableResponseSchema>
+                <EMailAddress>{}</EMailAddress>
+            </Request>
+            </Autodiscover>""".format(self.address)
+        for server in servers:
+            for proto in self.PROTOS:
+                try:
+                    url = '{}://{}/autodiscover/autodiscover.xml'.format(proto, server)
+                    print('I will try this URL: {}'.format(url))
+                    response = requests.post(url, request)
+                    if response.status_code == 200:
+                        break
+                except:
+                    response = None
+            if response is not None and response.status_code == 200:
+                break
+
+        if response is not None and response.status_code == 200:
+            print(response.text)
+        else:
+            print('No Microsoft autoconfig found for {}'.format(self.address))
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("address", help='Mailaddress of which you like to test the autoconfiguration')
+    parser.add_argument("--server", help='Ask this server instead of the default ones', default=None)
+    parser.add_argument("--no-thunderbird", help='Do not make the lookup for thunderbird autoconfig', default=False)
+    parser.add_argument("--no-microsoft", help="Do not make the lookup for microsoft autodiscovery", default=False)
+    args = parser.parse_args()
+
+    client = EmailAutoconfClient(args.address, args.server)
+
+    if not args.no_thunderbird:
+        client.doThunderbirdLookup()
+    if not args.no_microsoft:
+        client.doMicrosoftLookup()
