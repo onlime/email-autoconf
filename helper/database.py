@@ -52,6 +52,10 @@ class Database (object):
         Returns:
             str: The username which matches the address
         """
+        if self.config["SELECT_USERNAME"] is None:
+            self.logger.debug('Fetching username is disabled. Returning "{}" as username.'.format(address))
+            return address
+
         self.logger.debug('Get username for "{}"'.format(address))
         escaped_address = self.escape_string(address)
         query = self.config["SELECT_USERNAME"].replace('%a', escaped_address)

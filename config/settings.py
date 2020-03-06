@@ -5,14 +5,14 @@ LOG_LEVEL = environ.get("LOG_LEVEL", default="DEBUG")  # CRITICAL / ERROR / WARN
 LOG_DIR = environ.get("LOG_DIR", default="/tmp")
 APPLICATION_LOG = LOG_DIR + '/email-autoconf.log'
 
-DB_TYPE = environ.get("DB_TYPE", default="mysql")
+DB_TYPE = environ.get("DB_TYPE", default="none")
 DB_HOST = environ.get("DB_HOST", default="127.0.0.1")
 DB_PORT = environ.get("DB_PORT", default="3306")
 DB_NAME = environ.get("DB_NAME", default="email-autoconf")
 DB_USER = environ.get("DB_USER", default="root")
 DB_PASSWORD = environ.get("DB_PASS", default="")
 
-SELECT_USERNAME = environ.get("SELECT_USERNAME", default="SELECT `dest` FROM `mailmap` WHERE `address` = '%a';")
+SELECT_USERNAME = environ.get("SELECT_USERNAME", default=None)
 SELECT_DISPLAY_NAME = environ.get("SELECT_DISPLAY_NAME", default=None)
 
 IMAP_SERVER_HOSTNAME = environ.get("IMAP_SERVER_HOSTNAME")
