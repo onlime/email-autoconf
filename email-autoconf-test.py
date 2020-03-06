@@ -42,7 +42,7 @@ class EmailAutoconfClient(object):
                 try:
                     url = '{}://{}/mail/config-v1.1.xml?emailaddress={}'.format(proto, server, self.address)
                     print('I will try this URL: {}'.format(url))
-                    response = requests.get(url)
+                    response = requests.get(url, allow_redirects=False)
                     if response.status_code == 200:
                         break
                 except:
@@ -51,6 +51,8 @@ class EmailAutoconfClient(object):
                 break
 
         if response is not None and response.status_code == 200:
+            print('Thunderbird autoconfig:')
+            print()
             print(response.text)
         else:
             print('No Thunderbird autoconfig found for {}'.format(self.address))
@@ -59,20 +61,19 @@ class EmailAutoconfClient(object):
     def doMicrosoftLookup(self):
         servers = self.findServers('microsoft') if self.server is None else self.server
 
-        request = """
-            <?xml version="1.0" encoding="utf-8"?>
-            <Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/mobilesync/requestschema/2006">
-            <Request>
-                <AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/mobilesync/responseschema/2006</AcceptableResponseSchema>
-                <EMailAddress>{}</EMailAddress>
-            </Request>
-            </Autodiscover>""".format(self.address)
+        request = """<?xml version="1.0" encoding="utf-8"?>
+<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/mobilesync/requestschema/2006">
+    <Request>
+        <AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/mobilesync/responseschema/2006</AcceptableResponseSchema>
+        <EMailAddress>{}</EMailAddress>
+    </Request>
+</Autodiscover>""".format(self.address)
         for server in servers:
             for proto in self.PROTOS:
                 try:
-                    url = '{}://{}/autodiscover/autodiscover.xml'.format(proto, server)
+                    url = '{}://{}/Autodiscover/Autodiscover.xml'.format(proto, server)
                     print('I will try this URL: {}'.format(url))
-                    response = requests.post(url, request)
+                    response = requests.post(url, data=request, headers={'Content-Type': 'application/xml'}, allow_redirects=False)
                     if response.status_code == 200:
                         break
                 except:
@@ -81,6 +82,8 @@ class EmailAutoconfClient(object):
                 break
 
         if response is not None and response.status_code == 200:
+            print('Microsoft autoconfig:')
+            print()
             print(response.text)
         else:
             print('No Microsoft autoconfig found for {}'.format(self.address))
