@@ -37,25 +37,33 @@ class EmailAutoconfClient(object):
     def doThunderbirdLookup(self):
         servers = self.findServers('thunderbird') if self.server is None else self.server
 
+        print('Testing Autoconfig')
         for server in servers:
             for proto in self.PROTOS:
                 try:
                     url = '{}://{}/mail/config-v1.1.xml?emailaddress={}'.format(proto, server, self.address)
-                    print('I will try this URL: {}'.format(url))
+                    print('Try {}'.format(url))
                     response = requests.get(url, allow_redirects=False)
                     if response.status_code == 200:
                         break
+                    elif response.status_code == 301 or response.status_code == 302:
+                        print('Got redirect ({}) to {}'.format(response.status_code, response.headers.get('location')))
+                    else:
+                        print('Response code: {}'.format(response.status_code))
+                    print()
                 except:
                     response = None
             if response is not None and response.status_code == 200:
                 break
 
         if response is not None and response.status_code == 200:
-            print('Thunderbird autoconfig:')
+            print('Autoconfig content:')
             print()
             print(response.text)
         else:
-            print('No Thunderbird autoconfig found for {}'.format(self.address))
+            print('No Autoconfig found for {}'.format(self.address))
+        print()
+        print('---')
         print()
 
     def doMicrosoftLookup(self):
@@ -68,25 +76,35 @@ class EmailAutoconfClient(object):
         <EMailAddress>{}</EMailAddress>
     </Request>
 </Autodiscover>""".format(self.address)
+        
+        print('Testing Autodiscover')
         for server in servers:
             for proto in self.PROTOS:
                 try:
                     url = '{}://{}/Autodiscover/Autodiscover.xml'.format(proto, server)
-                    print('I will try this URL: {}'.format(url))
+                    print('Try {}'.format(url))
                     response = requests.post(url, data=request, headers={'Content-Type': 'application/xml'}, allow_redirects=False)
                     if response.status_code == 200:
                         break
+                    elif response.status_code == 301 or response.status_code == 302:
+                        print('Got redirect ({}) to {}'.format(response.status_code, response.headers.get('location')))
+                    else:
+                        print('Response code: {}'.format(response.status_code))
+                    print()
                 except:
                     response = None
             if response is not None and response.status_code == 200:
                 break
 
         if response is not None and response.status_code == 200:
-            print('Microsoft autoconfig:')
+            print('Autodiscover content:')
             print()
             print(response.text)
         else:
-            print('No Microsoft autoconfig found for {}'.format(self.address))
+            print('No Autodiscover found for {}'.format(self.address))
+        print()
+        print('---')
+        print()
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
