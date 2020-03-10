@@ -96,6 +96,6 @@ def mobileconf():
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
 
-    response = make_response(views.render_view('email.mobileconfig', username, display_name, domain))
+    response = make_response(views.render_view('email.mobileconfig.j2', username, display_name, domain))
     response.headers["Content-Type"] = "application/xml"
     return response
