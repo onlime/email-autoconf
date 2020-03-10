@@ -1,3 +1,7 @@
 {
-    "python.pythonPath": "venv/bin/python"
+    "python.pythonPath": "venv/bin/python",
+    "files.associations": {
+        "*.xml.j2": "xml",
+        "*.mobileconfig.j2": "xml"
+    }
 }

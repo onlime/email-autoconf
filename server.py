@@ -47,7 +47,7 @@ def autoconfiguration():
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
 
-    response = make_response(views.render_view('mail/config-v1.1.xml', username, display_name, domain))
+    response = make_response(views.render_view('config-v1.1.xml.j2', username, display_name, domain))
     response.headers["Content-Type"] = "application/xml"
     return response
 
@@ -72,7 +72,7 @@ def autodiscover():
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
 
-    response = make_response(views.render_view('Autodiscover/Autodiscover.xml', username, display_name, domain))
+    response = make_response(views.render_view('Autodiscover.xml.j2', username, display_name, domain))
     response.headers["Content-Type"] = "application/xml"
     return response
     
