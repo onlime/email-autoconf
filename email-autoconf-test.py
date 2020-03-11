@@ -8,7 +8,19 @@ from urllib3.exceptions import InsecureRequestWarning
 
 requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
 
-class EmailAutoconfClient(object):
+class EmailAutoconfClient(object): # pragma: no cover
+    """
+    The EmailAutoconfClient represents a client to test email autoconf
+
+    Args:
+        address (str): The address to get the email autoconf information for
+        server (str): (optional) The server to ask for the email autoconf information
+
+    Attributes:
+        address (str): Variable to store the address
+        domain (str): Variable to store the domain of the address
+        server (array): Variable to store the server names to check against
+    """
 
     PROTOS = [ 'https', 'http' ]
 
@@ -18,6 +30,14 @@ class EmailAutoconfClient(object):
         self.server = None if server is None else [server]
 
     def findServers(self, type: str):
+        """Retrieves the servers which should be checked
+
+        Args:
+            type (str): Find servers for `thunderbird` or `microsoft`
+
+        Returns:
+            array: List of servers to check
+        """
         if type == 'thunderbird':
             return [
                 'autoconfig.{}'.format(self.domain),
@@ -38,6 +58,8 @@ class EmailAutoconfClient(object):
             raise NotImplementedError
 
     def doThunderbirdLookup(self):
+        """Retrieves the Autoconfig for Thunderbird mail client
+        """
         servers = self.findServers('thunderbird') if self.server is None else self.server
 
         print('Testing Autoconfig')
@@ -70,6 +92,8 @@ class EmailAutoconfClient(object):
         print()
 
     def doMicrosoftLookup(self):
+        """Retrieves the Autodiscover for Microsoft mail clients
+        """
         servers = self.findServers('microsoft') if self.server is None else self.server
 
         request = """<?xml version="1.0" encoding="utf-8"?>
@@ -109,12 +133,47 @@ class EmailAutoconfClient(object):
         print('---')
         print()
 
-if __name__ == "__main__":
+    def doMobileLookup(self):
+        """Retrieves the Mobileconfig for iPhones
+        """
+        servers = self.findServers('thunderbird') if self.server is None else self.server
+
+        print('Testing Mobileconfig')
+        for server in servers:
+            for proto in self.PROTOS:
+                try:
+                    url = '{}://{}/email.mobileconfig?email={}'.format(proto, server, self.address)
+                    print('Try {}'.format(url))
+                    response = requests.get(url, allow_redirects=False, verify=False)
+                    if response.status_code == 200:
+                        break
+                    elif response.status_code == 301 or response.status_code == 302:
+                        print('Got redirect ({}) to {}'.format(response.status_code, response.headers.get('location')))
+                    else:
+                        print('Response code: {}'.format(response.status_code))
+                    print()
+                except:
+                    response = None
+            if response is not None and response.status_code == 200:
+                break
+
+        if response is not None and response.status_code == 200:
+            print('Mobileconfig content:')
+            print()
+            print(response.text)
+        else:
+            print('No Mobileconfig found for {}'.format(self.address))
+        print()
+        print('---')
+        print()
+
+if __name__ == "__main__": # pragma: no cover
     parser = argparse.ArgumentParser()
     parser.add_argument("address", help='Mailaddress of which you like to test the autoconfiguration')
     parser.add_argument("--server", help='Ask this server instead of the default ones', default=None)
     parser.add_argument("--no-thunderbird", help='Do not make the lookup for thunderbird autoconfig', default=False)
     parser.add_argument("--no-microsoft", help="Do not make the lookup for microsoft autodiscovery", default=False)
+    parser.add_argument("--no-mobileconfig", help="Do not make the lookup for mobileconfig", default=False)
     args = parser.parse_args()
 
     client = EmailAutoconfClient(args.address, args.server)
@@ -123,3 +182,5 @@ if __name__ == "__main__":
         client.doThunderbirdLookup()
     if not args.no_microsoft:
         client.doMicrosoftLookup()
+    if not args.no_mobileconfig:
+        client.doMobileLookup()
