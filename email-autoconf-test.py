@@ -29,7 +29,7 @@ class EmailAutoconfClient(object): # pragma: no cover
         self.domain = address.split('@')[1]
         self.server = None if server is None else [server]
 
-    def findServers(self, type: str):
+    def find_servers(self, type: str):
         """Retrieves the servers which should be checked
 
         Args:
@@ -45,9 +45,9 @@ class EmailAutoconfClient(object): # pragma: no cover
             ]
         elif type == 'microsoft':
             servers = []
-            srvEntry = check_output([ 'dig', '+short', '-t', 'SRV', '_autodiscover._tcp.{}'.format(self.domain) ])
+            srv_entry = check_output([ 'dig', '+short', '-t', 'SRV', '_autodiscover._tcp.{}'.format(self.domain) ])
             try:
-                servers.append(srvEntry.split()[3].decode('UTF-8')[:-1])
+                servers.append(srv_entry.split()[3].decode('UTF-8')[:-1])
             except:
                 pass
 
@@ -57,10 +57,10 @@ class EmailAutoconfClient(object): # pragma: no cover
         else:
             raise NotImplementedError
 
-    def doThunderbirdLookup(self):
+    def do_thunderbird_lookup(self):
         """Retrieves the Autoconfig for Thunderbird mail client
         """
-        servers = self.findServers('thunderbird') if self.server is None else self.server
+        servers = self.find_servers('thunderbird') if self.server is None else self.server
 
         print('Testing Autoconfig')
         for server in servers:
@@ -91,10 +91,10 @@ class EmailAutoconfClient(object): # pragma: no cover
         print('---')
         print()
 
-    def doMicrosoftLookup(self):
+    def do_microsoft_lookup(self):
         """Retrieves the Autodiscover for Microsoft mail clients
         """
-        servers = self.findServers('microsoft') if self.server is None else self.server
+        servers = self.find_servers('microsoft') if self.server is None else self.server
 
         request = """<?xml version="1.0" encoding="utf-8"?>
 <Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/mobilesync/requestschema/2006">
@@ -133,10 +133,10 @@ class EmailAutoconfClient(object): # pragma: no cover
         print('---')
         print()
 
-    def doMobileLookup(self):
+    def do_mobile_lookup(self):
         """Retrieves the Mobileconfig for iPhones
         """
-        servers = self.findServers('thunderbird') if self.server is None else self.server
+        servers = self.find_servers('thunderbird') if self.server is None else self.server
 
         print('Testing Mobileconfig')
         for server in servers:
@@ -179,8 +179,8 @@ if __name__ == "__main__": # pragma: no cover
     client = EmailAutoconfClient(args.address, args.server)
 
     if not args.no_thunderbird:
-        client.doThunderbirdLookup()
+        client.do_thunderbird_lookup()
     if not args.no_microsoft:
-        client.doMicrosoftLookup()
+        client.do_microsoft_lookup()
     if not args.no_mobileconfig:
-        client.doMobileLookup()
+        client.do_mobile_lookup()
