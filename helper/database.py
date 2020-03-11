@@ -15,7 +15,7 @@ class Database (object):
         self.config = config
         self.logger = logger
 
-        if config["DB_TYPE"] == 'mysql':
+        if config["DB_TYPE"] == 'mysql': # pragma: no cover
             self.connect_mysql()
 
 
@@ -62,7 +62,7 @@ class Database (object):
         self.logger.debug(query)
         self.cursor.execute(query)
         username = self.cursor.fetchone()
-        if username is None:
+        if username is None: # pragma: no cover
             self.logger.info('Did not find the username for address "{}". Returning address "{}"'.format(address, address))
             return address
         else:
@@ -90,7 +90,7 @@ class Database (object):
         self.cursor.execute(query)
 
         display_name = self.cursor.fetchone()
-        if display_name is None:
+        if display_name is None: # pragma: no cover
             self.logger.info('Did not find the display name for address "{}" and/or username "{}". Returning address "{}"'.format(address, username, address))
             return address
         else:

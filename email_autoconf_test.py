@@ -8,7 +8,7 @@ from urllib3.exceptions import InsecureRequestWarning
 
 requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
 
-class EmailAutoconfClient(object): # pragma: no cover
+class EmailAutoconfClient(object):
     """
     The EmailAutoconfClient represents a client to test email autoconf
 
@@ -54,10 +54,10 @@ class EmailAutoconfClient(object): # pragma: no cover
             servers.append('autodiscover.{}'.format(self.domain))
             servers.append(self.domain)
             return servers
-        else:
+        else:  # pragma: no cover
             raise NotImplementedError
 
-    def do_thunderbird_lookup(self):
+    def do_thunderbird_lookup(self): # pragma: no cover
         """Retrieves the Autoconfig for Thunderbird mail client
         """
         servers = self.find_servers('thunderbird') if self.server is None else self.server
@@ -91,7 +91,7 @@ class EmailAutoconfClient(object): # pragma: no cover
         print('---')
         print()
 
-    def do_microsoft_lookup(self):
+    def do_microsoft_lookup(self): # pragma: no cover
         """Retrieves the Autodiscover for Microsoft mail clients
         """
         servers = self.find_servers('microsoft') if self.server is None else self.server
@@ -133,7 +133,7 @@ class EmailAutoconfClient(object): # pragma: no cover
         print('---')
         print()
 
-    def do_mobile_lookup(self):
+    def do_mobile_lookup(self): # pragma: no cover
         """Retrieves the Mobileconfig for iPhones
         """
         servers = self.find_servers('thunderbird') if self.server is None else self.server
