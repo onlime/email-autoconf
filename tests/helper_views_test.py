@@ -32,5 +32,5 @@ class ViewsTests(unittest.TestCase):
         self.views = Views(config)
 
     def test_render_view(self):
-        # rendered = self.views.render_view("Autodiscover/Autodiscover.xml", 'testusername', 'testdisplayname', 'example.com')
+        # rendered = self.views.render_view("Autodiscover.xml.j2", 'testusername', 'testdisplayname', 'example.com')
         pass

@@ -38,8 +38,9 @@ class Views(object):
             imap_ssl = self.config["IMAP_SERVER_SSL"],
             pop3_server = self.config["POP3_SERVER_HOSTNAME"],
             pop3_port = self.config["POP3_SERVER_PORT"],
-            POP3_ssl = self.config["POP3_SERVER_SSL"],
+            pop3_ssl = self.config["POP3_SERVER_SSL"],
             smtp_server = self.config["SMTP_SERVER_HOSTNAME"],
             smtp_port = self.config["SMTP_SERVER_PORT"],
-            smtp_ssl = self.config["SMTP_SERVER_SSL"]
+            smtp_ssl = self.config["SMTP_SERVER_SSL"],
+            smtp_global_preferred = self.config["SMTP_GLOBAL_PREFERRED"]
         )

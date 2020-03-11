@@ -1,3 +1,12 @@
 {
-    "python.pythonPath": "venv/bin/python"
+    "python.pythonPath": "${workspaceFolder}/venv/bin/python",
+    "python.venvPath": "${workspaceRoot}/venv",
+    "python.linting.pylintArgs": [
+        "--load-plugins",
+        "pylint_flask"
+    ],
+    "files.associations": {
+        "*.xml.j2": "xml",
+        "*.mobileconfig.j2": "xml"
+    }
 }
