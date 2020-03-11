@@ -10,7 +10,7 @@ requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
 
 class EmailAutoconfClient(object):
 
-    PROTOS = [ 'http', 'https' ]
+    PROTOS = [ 'https', 'http' ]
 
     def __init__(self, address: str, server: str = None):
         self.address = address
