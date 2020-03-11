@@ -12,9 +12,7 @@
         <Port>{{ imap_port }}</Port>
         <DomainRequired>off</DomainRequired>
         <SPA>off</SPA>
-{% if imap_ssl %}
-        <SSL>on</SSL>
-{% endif %}
+        <SSL>{{ 'on' if imap_ssl else 'off' }}</SSL>
         <AuthRequired>on</AuthRequired>
         <LoginName>{{ username }}</LoginName>
       </Protocol>
@@ -24,9 +22,7 @@
         <Port>{{ smtp_port }}</Port>
         <DomainRequired>off</DomainRequired>
         <SPA>off</SPA>
-{% if smtp_ssl %}
-        <SSL>on</SSL>
-{% endif %}
+        <SSL>{{ 'on' if smtp_ssl else 'off' }}</SSL>
         <AuthRequired>on</AuthRequired>
         <LoginName>{{ username }}</LoginName>
       </Protocol>
