@@ -26,5 +26,6 @@ POP3_SERVER_SSL = environ.get("POP3_SERVER_SSL", default=True)
 SMTP_SERVER_HOSTNAME = environ.get("SMTP_SERVER_HOSTNAME")
 SMTP_SERVER_PORT = environ.get("SMTP_SERVER_PORT", 465)
 SMTP_SERVER_SSL = environ.get("SMTP_SERVER_SSL", True)
+SMTP_GLOBAL_PREFERRED = environ.get("SMTP_GLOBAL_PREFERRED", False)
 
 EMAIL_PROVIDER = environ.get("EMAIL_PROVIDER", default="example.com")

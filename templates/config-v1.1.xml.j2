@@ -24,6 +24,7 @@
          <socketType>{{ 'SSL' if smtp_ssl else 'STARTTLS' }}</socketType>
          <username>{{ username }}</username>
          <authentication>password-cleartext</authentication>
+         <useGlobalPreferredServer>{{ 'yes' if smtp_global_preferred else 'no' }}</useGlobalPreferredServer>
       </outgoingServer>
     </emailProvider>
 </clientConfig>
