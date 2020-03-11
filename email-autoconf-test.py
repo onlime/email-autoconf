@@ -4,6 +4,9 @@ import argparse
 import requests
 import socket
 from subprocess import check_output
+from urllib3.exceptions import InsecureRequestWarning
+
+requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
 
 class EmailAutoconfClient(object):
 
@@ -24,7 +27,7 @@ class EmailAutoconfClient(object):
             servers = []
             srvEntry = check_output([ 'dig', '+short', '-t', 'SRV', '_autodiscover._tcp.{}'.format(self.domain) ])
             try:
-                servers.append(srvEntry.split()[3])
+                servers.append(srvEntry.split()[3].decode('UTF-8')[:-1])
             except:
                 pass
 
@@ -43,7 +46,7 @@ class EmailAutoconfClient(object):
                 try:
                     url = '{}://{}/mail/config-v1.1.xml?emailaddress={}'.format(proto, server, self.address)
                     print('Try {}'.format(url))
-                    response = requests.get(url, allow_redirects=False)
+                    response = requests.get(url, allow_redirects=False, verify=False)
                     if response.status_code == 200:
                         break
                     elif response.status_code == 301 or response.status_code == 302:
@@ -83,7 +86,7 @@ class EmailAutoconfClient(object):
                 try:
                     url = '{}://{}/Autodiscover/Autodiscover.xml'.format(proto, server)
                     print('Try {}'.format(url))
-                    response = requests.post(url, data=request, headers={'Content-Type': 'application/xml'}, allow_redirects=False)
+                    response = requests.post(url, data=request, headers={'Content-Type': 'application/xml'}, allow_redirects=False, verify=False)
                     if response.status_code == 200:
                         break
                     elif response.status_code == 301 or response.status_code == 302:

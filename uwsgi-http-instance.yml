@@ -1,4 +1,4 @@
 uwsgi:
   http: 0.0.0.0:8443,HIGH
-  req-logger: file:/var/log/uwsgi-req.log
-  logger: file:/var/log/uwsgi-err.log
+  req-logger: file:/tmp/uwsgi-req.log
+  logger: file:/tmp/uwsgi-err.log
