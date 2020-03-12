@@ -12,6 +12,7 @@
         <Server>{{ imap_server }}</Server>
         <Port>{{ imap_port }}</Port>
         <SPA>off</SPA>
+        <Encryption>{{ 'SSL' if imap_ssl else 'TLS' }}</Encryption>
         <SSL>{{ 'on' if imap_ssl else 'off' }}</SSL>
         <AuthRequired>on</AuthRequired>
         <DomainRequired>off</DomainRequired>
@@ -22,6 +23,7 @@
         <Server>{{ pop3_server }}</Server>
         <Port>{{ pop3_port }}</Port>
         <SPA>off</SPA>
+        <Encryption>{{ 'SSL' if pop3_ssl else 'TLS' }}</Encryption>
         <SSL>{{ 'on' if pop3_ssl else 'off' }}</SSL>
         <AuthRequired>on</AuthRequired>
         <DomainRequired>off</DomainRequired>
@@ -32,6 +34,7 @@
         <Server>{{ smtp_server }}</Server>
         <Port>{{ smtp_port }}</Port>
         <SPA>off</SPA>
+        <Encryption>{{ 'SSL' if smtp_ssl else 'TLS' }}</Encryption>
         <SSL>{{ 'on' if smtp_ssl else 'off' }}</SSL>
         <AuthRequired>on</AuthRequired>
         <UsePOPAuth>on</UsePOPAuth>
