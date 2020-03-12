@@ -22,7 +22,7 @@ class ServerTests(unittest.TestCase):
 
     def test_index(self):
         result = self.client.open('/')
-        self.assertRegex(result.data.decode(), 'Index of email-autoconfig')
+        self.assertRegex(result.data.decode(), 'configuring your mailaccount')
         self.assertEqual(result.status_code, 200)
 
     def test_autodiscover(self):
