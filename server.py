@@ -47,6 +47,12 @@ def autoconfiguration():
                 description: Autoconfiguration XML
     """
     address = request.args.get('emailaddress')
+    if address is None:
+        # Outlook may request /mail/config-v1.1.xml without emailaddress GET param
+        xml_data = request.data.decode('UTF-8')
+        address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
+    if address is None:
+        return 'No emailaddress request param provided.', 400
     if '@' not in address:
         return 'No address in request.', 400
     username = database.get_username(address, '%EMAILADDRESS%')
