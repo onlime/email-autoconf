@@ -24,6 +24,8 @@ RUN pip install coverage
 
 ADD . /app/
 
+RUN /app/docker/build.sh
+
 USER email-autoconf
 
 EXPOSE 8443
