@@ -48,6 +48,12 @@ class DatabaseTests(unittest.TestCase):
         self.database.cursor = MagicMock()
         username = self.database.get_username('testaddress@example.com')
         self.database.cursor.execute.assert_called_with("SELECT username FROM usertable WHERE address = 'testaddress@example.com'")
+        # TODO: do real db lookups and assert username
+        # self.assertEqual(username, 'testuser')
+
+        # TODO: do another real db lookup for an email address with same username
+        # username = self.database.get_username('testaddress3@example.com')
+        # self.assertEqual(username, 'testaddress3@example.com')
 
     def test_get_displayname(self):
         self.database.escape_string = MagicMock(return_value='testaddress@example.com')

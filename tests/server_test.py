@@ -3,7 +3,7 @@ import server
 
 app = server.app
 
-class FlaskBookshelfTests(unittest.TestCase):
+class ServerTests(unittest.TestCase):
     
     @classmethod
     def setUpClass(cls):

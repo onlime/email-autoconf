@@ -21,4 +21,5 @@ LOCK TABLES `mailmap` WRITE;
 INSERT INTO `mailmap` (`address`, `dest`) VALUES 
   ('testaddress@example.com', 'testuser'),
   ('testaddress2@example.com', 'testuser2');
+  ('testaddress3@example.com', 'testaddress3@example.com');
 UNLOCK TABLES;
