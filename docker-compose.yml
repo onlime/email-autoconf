@@ -16,8 +16,8 @@ services:
     depends_on:
       - db
     build: .
-    volumes:
-      - .:/app
+    # volumes:
+    #   - .:/app
     ports:
       - '8443:8443'
     restart: always
