@@ -1,5 +1,6 @@
 # Flask
 from flask import request, render_template, make_response
+from flask_assets import Environment, Bundle
 
 # Helper
 import flask_helper as flask
@@ -27,7 +28,11 @@ def index():
             200:
                 description: Default index page
     """
-    return render_template('start.html')
+    assets = Environment(app)
+    less = Bundle('css/normalize.css', 'css/layout.css', 'css/common.css',
+        filters='cssmin', output='screen.css')
+    assets.register('css_all', less)
+    return render_template('landing.html')
 
 @app.route('/mail/config-v1.1.xml', methods=['GET'])
 def autoconfiguration():
