@@ -43,7 +43,7 @@ class Database (object):
         """
         return self.db.converter.escape(string)
 
-    def get_username(self, address: str):
+    def get_username(self, address: str, default_address: str = None):
         """Gets the user name from the database
 
         Args:
@@ -53,8 +53,9 @@ class Database (object):
             str: The username which matches the address
         """
         if self.config["SELECT_USERNAME"] is None:
-            self.logger.debug('Fetching username is disabled. Returning "{}" as username.'.format(address))
-            return address
+            result = default_address or address
+            self.logger.debug('Fetching username is disabled. Returning "{}" as username.'.format(result))
+            return result
 
         self.logger.debug('Get username for "{}"'.format(address))
         escaped_address = self.escape_string(address)

@@ -44,7 +44,7 @@ def autoconfiguration():
     if '@' not in address:
         return 'No address in request.', 400
     domain = address.split('@')[1]
-    username = database.get_username(address)
+    username = database.get_username(address, '%EMAILADDRESS%')
     display_name = database.get_displayname(address, username)
 
     response = make_response(views.render_view('config-v1.1.xml.j2', username, display_name, domain))
