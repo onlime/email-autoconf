@@ -15,7 +15,7 @@ class Views(object):
     def __init__(self, config: object):
         self.config = config
 
-    def render_view(self, view: str, username: str, display_name: str, domain: str):
+    def render_view(self, view: str, address: str, username: str, display_name: str, uuid: str = None):
         """Renders the given template with the needed variables
 
         Args:
@@ -27,9 +27,11 @@ class Views(object):
         Returns:
             object: The rendered template
         """
+        domain = address.split('@')[1]
         return render_template(
             view,
             email_provider = self.config["EMAIL_PROVIDER"],
+            address = address,
             domain = domain,
             display_name = display_name,
             username = username,
@@ -42,5 +44,6 @@ class Views(object):
             smtp_server = self.config["SMTP_SERVER_HOSTNAME"] or 'smtp.' + domain,
             smtp_port = self.config["SMTP_SERVER_PORT"],
             smtp_ssl = self.config["SMTP_SERVER_SSL"],
-            smtp_global_preferred = self.config["SMTP_GLOBAL_PREFERRED"]
+            smtp_global_preferred = self.config["SMTP_GLOBAL_PREFERRED"],
+            uuid = uuid
         )

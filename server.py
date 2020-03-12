@@ -7,6 +7,7 @@ from helper.database import Database
 from helper.views import Views
 from xmltodict import parse
 
+from uuid import uuid4
 
 app = flask.create_app()
 
@@ -43,11 +44,10 @@ def autoconfiguration():
     address = request.args.get('emailaddress')
     if '@' not in address:
         return 'No address in request.', 400
-    domain = address.split('@')[1]
     username = database.get_username(address, '%EMAILADDRESS%')
     display_name = database.get_displayname(address, username)
 
-    response = make_response(views.render_view('config-v1.1.xml.j2', username, display_name, domain))
+    response = make_response(views.render_view('config-v1.1.xml.j2', address, username, display_name))
     response.headers["Content-Type"] = "application/xml"
     return response
 
@@ -68,11 +68,10 @@ def autodiscover():
     address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
     if '@' not in address:
         return 'No address in request.', 400
-    domain = address.split('@')[1]
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
 
-    response = make_response(views.render_view('Autodiscover.xml.j2', username, display_name, domain))
+    response = make_response(views.render_view('Autodiscover.xml.j2', address, username, display_name))
     response.headers["Content-Type"] = "application/xml"
     return response
     
@@ -92,10 +91,10 @@ def mobileconf():
     address = request.args.get('email')
     if '@' not in address:
         return 'No address in request.', 400
-    domain = address.split('@')[1]
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
+    uuid = str(uuid4())
 
-    response = make_response(views.render_view('email.mobileconfig.j2', username, display_name, domain))
+    response = make_response(views.render_view('email.mobileconfig.j2', address, username, display_name, uuid))
     response.headers["Content-Type"] = "application/xml"
     return response

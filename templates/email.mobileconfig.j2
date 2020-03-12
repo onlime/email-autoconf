@@ -6,7 +6,7 @@
 	<array>
 		<dict>
 			<key>EmailAccountDescription</key>
-			<string>{{ display_name }} - CDMON</string>
+			<string>{{ display_name }}</string>
 			<key>EmailAccountName</key>
 			<string>{{ display_name }}</string>
 			<key>EmailAccountType</key>
@@ -20,11 +20,7 @@
 			<key>IncomingMailServerPortNumber</key>
 			<integer>{{ imap_port }}</integer>
 			<key>IncomingMailServerUseSSL</key>
-{% if imap_ssl %}
-			<true/>
-{% else %}
-			<false/>
-{% endif %}
+			<{{ 'true' if imap_ssl else 'false' }}/>
 			<key>IncomingMailServerUsername</key>
 			<string>{{ username }}</string>
 			<key>OutgoingMailServerAuthentication</key>
@@ -34,41 +30,39 @@
 			<key>OutgoingMailServerPortNumber</key>
 			<integer>{{ smtp_port }}</integer>
 			<key>OutgoingMailServerUseSSL</key>
-{% if smtp_ssl %}
-			<true/>
-{% else %}
-			<false/>
-{% endif %}
+			<{{ 'true' if smtp_ssl else 'false' }}/>
 			<key>OutgoingMailServerUsername</key>
 			<string>{{ username }}</string>
 			<key>OutgoingPasswordSameAsIncomingPassword</key>
 			<true/>
 			<key>PayloadDescription</key>
-			<string>Email autoconfiguration profile</string>
+			<string>Email account configuration for {{ address }}</string>
 			<key>PayloadDisplayName</key>
 			<string>{{ display_name }}</string>
 			<key>PayloadIdentifier</key>
-			<string>{{ email_provider }}.autoconfig</string>
+			<string>{{ email_provider }}.autoconfig.{{ uuid }}</string>
 			<key>PayloadType</key>
 			<string>com.apple.mail.managed</string>
 			<key>PayloadUUID</key>
-			<string>54ea0cab-0526-4909-8ff1-b3908dc8eee8</string>
+			<string>{{ uuid }}</string>
 			<key>PayloadVersion</key>
 			<real>1</real>
 			<key>SMIMEEnablePerMessageSwitch</key>
 			<false/>
 			<key>SMIMEEnabled</key>
 			<false/>
+			<key>SMIMESigningEnabled</key>
+			<false/>
 			<key>disableMailRecentsSyncing</key>
 			<false/>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-        <string>{{ email_provider }} email autoconfiguration</string>
-        <key>PayloadDisplayName</key>
-        <string>{{ display_name }} - Email</string>
-        <key>PayloadIdentifier</key>
-        <string>{{ email_provider }}.autoconfig</string>
+	<string>Email account configuration for {{ address }}</string>
+	<key>PayloadDisplayName</key>
+	<string>{{ display_name }}</string>
+	<key>PayloadIdentifier</key>
+	<string>{{ email_provider }}.autoconfig.{{ uuid }}</string>
 	<key>PayloadOrganization</key>
 	<string>{{ email_provider }}</string>
 	<key>PayloadRemovalDisallowed</key>
@@ -76,7 +70,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>54ea0cab-0526-4909-8ff1-b3908dc8eee8</string>
+	<string>{{ uuid }}</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
