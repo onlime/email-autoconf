@@ -26,19 +26,24 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(result.status_code, 200)
 
     def test_autodiscover(self):
-        result = self.client.open('/Autodiscover/Autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n<Request>\n<AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a</AcceptableResponseSchema>\n<EMailAddress>testemail@example.com</EMailAddress>\n</Request>\n</Autodiscover>')
+        result = self.client.open('/autodiscover/autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n<Request>\n<AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a</AcceptableResponseSchema>\n<EMailAddress>testemail@example.com</EMailAddress>\n</Request>\n</Autodiscover>')
         self.assertRegex(result.data.decode(), 'testemail@example.com')
-        result = self.client.open('/Autodiscover/Autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n<Request>\n<AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a</AcceptableResponseSchema>\n<EMailAddress>testemail-without-at</EMailAddress>\n</Request>\n</Autodiscover>')
+        result = self.client.open('/autodiscover/autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n<Request>\n<AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a</AcceptableResponseSchema>\n<EMailAddress>testemail-without-at</EMailAddress>\n</Request>\n</Autodiscover>')
         self.assertEqual(result.status_code, 400)
+        # TODO: add test for autodiscover request with broken/empty XML data, should respond with HTTP 400, currently throwing an exception
 
     def test_autoconfiguration(self):
         result = self.client.open('/mail/config-v1.1.xml?emailaddress=testaddress@example.com', method='get')
         self.assertRegex(result.data.decode(), 'testaddress@example.com')
         result = self.client.open('/mail/config-v1.1.xml?emailaddress=testaddress-without-at.example', method='get')
         self.assertEqual(result.status_code, 400)
+        result = self.client.open('/mail/config-v1.1.xml', method='get')
+        self.assertEqual(result.status_code, 400)
 
     def test_mobileconf(self):
         result = self.client.open('/email.mobileconfig?email=testaddress@example.com', method='get')
         self.assertRegex(result.data.decode(), 'testaddress@example.com')
         result = self.client.open('/email.mobileconfig?email=testaddress-without-at.example', method='get')
+        self.assertEqual(result.status_code, 400)
+        result = self.client.open('/email.mobileconfig', method='get')
         self.assertEqual(result.status_code, 400)

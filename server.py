@@ -47,14 +47,8 @@ def autoconfiguration():
                 description: Autoconfiguration XML
     """
     address = request.args.get('emailaddress')
-    if address is None:
-        # Outlook may request /mail/config-v1.1.xml without emailaddress GET param
-        xml_data = request.data.decode('UTF-8')
-        address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
-    if address is None:
-        return 'No emailaddress request param provided.', 400
-    if '@' not in address:
-        return 'No address in request.', 400
+    if address is None or '@' not in address:
+        return 'No email address in request.', 400
     username = database.get_username(address, '%EMAILADDRESS%')
     display_name = database.get_displayname(address, username)
 
@@ -63,7 +57,6 @@ def autoconfiguration():
     return response
 
 
-@app.route('/Autodiscover/Autodiscover.xml', methods=['POST'])
 @app.route('/autodiscover/autodiscover.xml', methods=['POST'])
 def autodiscover():
     """ Outlook Autoconfiguration
@@ -79,7 +72,7 @@ def autodiscover():
     xml_data = request.data.decode('UTF-8')
     address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
     if '@' not in address:
-        return 'No address in request.', 400
+        return 'No email address in request.', 400
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
 
@@ -101,8 +94,8 @@ def mobileconf():
                 description: Autoconfiguration XML
     """
     address = request.args.get('email')
-    if '@' not in address:
-        return 'No address in request.', 400
+    if address is None or '@' not in address:
+        return 'No email address in request.', 400
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
     uuid = str(uuid4())

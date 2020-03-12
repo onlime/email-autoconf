@@ -108,7 +108,7 @@ class EmailAutoconfClient(object):
         for server in servers:
             for proto in self.PROTOS:
                 try:
-                    url = '{}://{}/Autodiscover/Autodiscover.xml'.format(proto, server)
+                    url = '{}://{}/autodiscover/autodiscover.xml'.format(proto, server)
                     print('Try {}'.format(url))
                     response = requests.post(url, data=request, headers={'Content-Type': 'application/xml'}, allow_redirects=False, verify=False)
                     if response.status_code == 200:
