@@ -57,6 +57,7 @@ def autoconfiguration():
 
 
 @app.route('/autodiscover/autodiscover.xml', methods=['POST'])
+@app.route('/Autodiscover/Autodiscover.xml', methods=['POST'])
 def autodiscover():
     """ Outlook Autoconfiguration
     ---
