@@ -44,7 +44,7 @@ def autoconfiguration():
             200:
                 description: Autoconfiguration XML
     """
-    address = request.args.get('emailaddress') if request.args.get('emailaddress') is not None else 'dummy@example.com'
+    address = request.args.get('emailaddress', 'dummy@example.com')
     if '@' not in address:
         return 'No email address in request.', 400
     database = Database(app.config, app.logger)

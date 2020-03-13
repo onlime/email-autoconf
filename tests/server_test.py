@@ -38,7 +38,8 @@ class ServerTests(unittest.TestCase):
         result = self.client.open('/mail/config-v1.1.xml?emailaddress=testaddress-without-at.example', method='get')
         self.assertEqual(result.status_code, 400)
         result = self.client.open('/mail/config-v1.1.xml', method='get')
-        self.assertEqual(result.status_code, 400)
+        self.assertEqual(result.status_code, 200)
+        self.assertRegex(result.data.decode(), '%EMAILADDRESS%')
 
     def test_mobileconf(self):
         result = self.client.open('/email.mobileconfig?email=testaddress@example.com', method='get')
