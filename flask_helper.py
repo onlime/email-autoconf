@@ -1,4 +1,6 @@
 from os import path
+import sentry_sdk
+from sentry_sdk.integrations.flask import FlaskIntegration
 from git import Repo
 from flask import Flask
 
@@ -18,5 +20,14 @@ def create_app(settings_override=None):
         app.config.update(settings_override)
 
     app.logger.setLevel(app.config['LOG_LEVEL'])
+
+    if app.config['SENTRY_CONFIG']['enabled']:
+        sentry_sdk.init(
+            dsn=app.config['SENTRY_CONFIG']['dsn'],
+            integrations=[FlaskIntegration()],
+            release=Repo(search_parent_directories=True).head.object.hexsha,
+            environment=app.config['SENTRY_CONFIG']['environment']
+        )
+        sentry = sentry_sdk
 
     return app

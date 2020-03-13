@@ -5,6 +5,12 @@ LOG_LEVEL = environ.get("LOG_LEVEL", default="DEBUG")  # CRITICAL / ERROR / WARN
 LOG_DIR = environ.get("LOG_DIR", default="/tmp")
 APPLICATION_LOG = LOG_DIR + '/email-autoconf.log'
 
+SENTRY_CONFIG = {
+    'enabled': environ.get('SENTRY_ENABLED', False),
+    'dsn': environ.get('SENTRY_DSN', None),
+    'environment': environ.get('SENTRY_ENV', 'dev')
+}
+
 DB_TYPE = environ.get("DB_TYPE", default="none")
 DB_HOST = environ.get("DB_HOST", default="127.0.0.1")
 DB_PORT = environ.get("DB_PORT", default="3306")
