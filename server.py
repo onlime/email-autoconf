@@ -44,12 +44,12 @@ def autoconfiguration():
             200:
                 description: Autoconfiguration XML
     """
-    address = request.args.get('emailaddress')
-    if address is None or '@' not in address:
+    address = request.args.get('emailaddress') if request.args.get('emailaddress') is not None else 'dummy@example.com'
+    if '@' not in address:
         return 'No email address in request.', 400
     database = Database(app.config, app.logger)
     username = database.get_username(address, '%EMAILADDRESS%')
-    display_name = database.get_displayname(address, username)
+    display_name = '%EMAILADDRESS%' if address == 'dummy@example.com' else database.get_displayname(address, username)
 
     response = make_response(views.render_view('config-v1.1.xml.j2', address, username, display_name))
     response.headers["Content-Type"] = "application/xml"
