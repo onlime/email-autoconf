@@ -70,6 +70,8 @@ def autodiscover():
                 description: Autodiscover XML
     """
     xml_data = request.data.decode('UTF-8')
+    # dump request body to log for debugging
+    app.logger.debug(request.get_data(as_text=True))
     address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
     if '@' not in address:
         return 'No email address in request.', 400
