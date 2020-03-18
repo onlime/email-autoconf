@@ -30,7 +30,15 @@ class ServerTests(unittest.TestCase):
         self.assertRegex(result.data.decode(), 'testemail@example.com')
         result = self.client.open('/autodiscover/autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n<Request>\n<AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a</AcceptableResponseSchema>\n<EMailAddress>testemail-without-at</EMailAddress>\n</Request>\n</Autodiscover>')
         self.assertEqual(result.status_code, 400)
-        # TODO: add test for autodiscover request with broken/empty XML data, should respond with HTTP 400, currently throwing an exception
+        result = self.client.open('/autodiscover/autodiscover.xml', method='post')
+        self.assertEqual(result.status_code, 400)
+        self.assertRegex(result.data.decode(), 'request body could not be parsed as XML')
+        result = self.client.open('/autodiscover/autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n</Autodiscover>')
+        self.assertEqual(result.status_code, 400)
+        self.assertRegex(result.data.decode(), 'Missing field in XML request body: \'Request\'')
+        result = self.client.open('/autodiscover/autodiscover.xml', method='post', data='<?xml version="1.0" encoding="utf-8"?>\n<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/requestschema/2006">\n<Request>\n<AcceptableResponseSchema>http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a</AcceptableResponseSchema>\n<EMailAddress></EMailAddress>\n</Request>\n</Autodiscover>')
+        self.assertEqual(result.status_code, 400)
+        self.assertRegex(result.data.decode(), '`EMailAddress` field is empty.')
 
     def test_autoconfiguration(self):
         result = self.client.open('/mail/config-v1.1.xml?emailaddress=testaddress@example.com', method='get')
@@ -46,5 +54,7 @@ class ServerTests(unittest.TestCase):
         self.assertRegex(result.data.decode(), 'testaddress@example.com')
         result = self.client.open('/email.mobileconfig?email=testaddress-without-at.example', method='get')
         self.assertEqual(result.status_code, 400)
+        self.assertRegex(result.data.decode(), 'No address provided')
         result = self.client.open('/email.mobileconfig', method='get')
         self.assertEqual(result.status_code, 400)
+        self.assertRegex(result.data.decode(), 'No `email` parameter provided')

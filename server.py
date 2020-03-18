@@ -7,6 +7,7 @@ import flask_helper as flask
 from helper.database import Database
 from helper.views import Views
 from xmltodict import parse
+from xml.parsers.expat import ExpatError
 
 from uuid import uuid4
 
@@ -46,7 +47,7 @@ def autoconfiguration():
     """
     address = request.args.get('emailaddress', 'dummy@example.com')
     if '@' not in address:
-        return 'No email address in request.', 400
+        return 'No email address in `emailaddress` parameter.', 400
     database = Database(app.config, app.logger)
     username = database.get_username(address, '%EMAILADDRESS%')
     display_name = '%EMAILADDRESS%' if address == 'dummy@example.com' else database.get_displayname(address, username)
@@ -71,10 +72,18 @@ def autodiscover():
     """
     xml_data = request.data.decode('UTF-8')
     # dump request body to log for debugging
-    app.logger.debug(request.get_data(as_text=True))
-    address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
+    app.logger.debug('Request body: ' + request.get_data(as_text=True))
+    try:
+        address = parse(xml_data)['Autodiscover']['Request']['EMailAddress']
+    except (ExpatError, TypeError):
+        return 'request body could not be parsed as XML', 400
+    except KeyError as error:
+        return 'Missing field in XML request body: {}'.format(error), 400
+    if address is None:
+        return '`EMailAddress` field is empty.', 400
     if '@' not in address:
         return 'No email address in request.', 400
+
     database = Database(app.config, app.logger)
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
@@ -97,8 +106,10 @@ def mobileconf():
                 description: Autoconfiguration XML
     """
     address = request.args.get('email')
-    if address is None or '@' not in address:
-        return 'No email address in request.', 400
+    if address is None:
+        return 'No `email` parameter provided.', 400
+    if '@' not in address:
+        return 'No address provided in `email` parameter.', 400
     database = Database(app.config, app.logger)
     username = database.get_username(address)
     display_name = database.get_displayname(address, username)
