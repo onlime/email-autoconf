@@ -21,13 +21,12 @@ def create_app(settings_override=None):
 
     app.logger.setLevel(app.config['LOG_LEVEL'])
 
-    if app.config['SENTRY_CONFIG']['enabled']:
+    if app.config['SENTRY_CONFIG']['enabled']: # pragma: no cover
         sentry_sdk.init(
             dsn=app.config['SENTRY_CONFIG']['dsn'],
             integrations=[FlaskIntegration()],
             release=Repo(search_parent_directories=True).head.object.hexsha,
             environment=app.config['SENTRY_CONFIG']['environment']
         )
-        sentry = sentry_sdk
 
     return app
