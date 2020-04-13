@@ -1,4 +1,4 @@
 uwsgi:
-  http: 0.0.0.0:8443,HIGH
+  socket: 127.0.0.1:3032
   req-logger: file:/tmp/uwsgi-req.log
   logger: file:/tmp/uwsgi-err.log

@@ -1,5 +1,5 @@
 import unittest
-import email_autoconf_test
+from scripts import email_autoconf_test
 from unittest.mock import MagicMock, call
 
 class EmailAutoconfTestTests(unittest.TestCase):

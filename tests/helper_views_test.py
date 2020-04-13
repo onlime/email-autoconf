@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import MagicMock, call
 
-from helper.views import Views
+from email_autoconf.helper.views import Views
 
 class ViewsTests(unittest.TestCase):
 

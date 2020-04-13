@@ -26,10 +26,13 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 
-# Flask stuff:
+# Flask stuff
 instance/settings.py
-.webassets-cache
-static/screen.css
+email_autoconf/static/.webassets-cache
+email_autoconf/static/screen.css
+
+# uwsgi instance configs
+uwsgi-*-instance.yml
 
 # Environments
 .env

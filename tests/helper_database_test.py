@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import MagicMock, call
 
-from helper import database
+from email_autoconf.helper import database
 
 class DatabaseTests(unittest.TestCase):
 

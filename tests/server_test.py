@@ -1,5 +1,5 @@
 import unittest
-import server
+from email_autoconf import server
 
 app = server.app
 

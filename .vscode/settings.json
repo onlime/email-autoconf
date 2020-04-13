@@ -7,6 +7,8 @@
     ],
     "files.associations": {
         "*.xml.j2": "xml",
-        "*.mobileconfig.j2": "xml"
+        "*.mobileconfig.j2": "xml",
+        "*.py_example": "python",
+        "*.yml_example": "yaml"
     }
 }
