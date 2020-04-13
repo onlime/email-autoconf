@@ -28,8 +28,9 @@ RUN /app/docker/build.sh
 
 USER email-autoconf
 
-EXPOSE 8443
+EXPOSE 8080
 
-ENV FLASK_APP=server.py FLASK_DEBUG=1 FLASK_RUN_PORT=8443
+# Only set these Flask env vars, if running `flask run --host=0.0.0.0` in docker/start.sh
+# ENV FLASK_APP=server.py FLASK_DEBUG=1 FLASK_RUN_PORT=8090
 
 CMD [ "/app/docker/start.sh" ]

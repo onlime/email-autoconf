@@ -3,15 +3,15 @@ from flask import request, render_template, make_response
 from flask_assets import Environment, Bundle
 
 # Helper
-import flask_helper as flask
-from helper.database import Database
-from helper.views import Views
+from .flask_helper import create_app
+from .helper.database import Database
+from .helper.views import Views
 from xmltodict import parse
 from xml.parsers.expat import ExpatError
 
 from uuid import uuid4
 
-app = flask.create_app()
+app = create_app()
 views = Views(app.config)
 
 # Index

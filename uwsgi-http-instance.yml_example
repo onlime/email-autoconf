@@ -1,0 +1,4 @@
+uwsgi:
+  http: 0.0.0.0:8080
+  req-logger: file:/tmp/uwsgi-req.log
+  logger: file:/tmp/uwsgi-err.log

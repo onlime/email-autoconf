@@ -1,0 +1,6 @@
+uwsgi:
+  https: 0.0.0.0:8443,foo.crt,foo.key,HIGH
+  # shared-socket: 0.0.0.0:443
+  # https: 0,foo.crt,foo.key,HIGH
+  req-logger: file:/tmp/uwsgi-req.log
+  logger: file:/tmp/uwsgi-err.log

@@ -1,118 +1,22 @@
-# email-autoconf / Flask microframework
+# email-autoconf: Simple configuration of your email clients
 
-## INSTALL (TL;DR)
+email-autoconf is a Python package to provide a simple but feature-rich way to automatically configure your customers email client.
+email-autoconf supports two work modes. One is with a database in which it can lookup usernames and display names and the other is without a database.
 
-Install and run email-autoconf in dev environment:
+## Quick-Start
 
-```bash
-$ apt install python3
-$ git clone git@gitlab.onlime.ch:onlime/email-autoconf.git
-$ cd email-autoconf
-$ python3 -m venv venv
-$ . venv/bin/activate
-$ pip install -r requirements.txt
-$ export FLASK_APP=server.py FLASK_DEBUG=1 FLASK_RUN_PORT=8443
-$ flask run
-```
+1. Check out the repository `git clone ...` 
+2. Create the venv with `python3 -m venv venv`
+2. Activate the venv with `. venv/bin/activate`
+3. Install required Python modules: `pip install -r requirements.txt`
+4. Copy the example config in `instance/settings.py_example` to `instance/settings.py` and edit it to match your needs:
+    1. Enter DB settings if needed otherwise comment it out.
+    2. Adjust the SQL query or comment it out if one or both aren't needed.
+    3. Change the server names to reflect your mail system
+    4. Change the provider setting to whatever you need.
+5. Run the instance with `uwsgi --yaml uwsgi-http.yml --yaml uwsgi-http-instance.yml`
+6. Try it with `curl localhost:8080/mail/config-v1.1.xml?emailaddress=testaddress@example.com`
 
-Activating venv and firing up flask can be done with this helper script:
+We recommend to use an Apache or Nginx in front of this uWSGI server for example to provide HTTPS support.
 
-```bash
-$ ./run-venv.sh
-```
-
-Access the app by running http://localhost:8443 in your browser.
-
-## Initial Setup
-
-The following describes initial setup upon project creation, starting from scratch.
-
-### Python virtual environment
-
-Python 3 comes bundled with the [`venv`](https://docs.python.org/3/library/venv.html#module-venv) module to create virtual environments:
-
-```bash
-$ mkdir email-config
-$ cd email-config
-$ python3 -m venv venv
-```
-
-Before you work on your project, activate the corresponding environment:
-
-```bash
-$ . venv/bin/activate
-
-(venv) $ python --version
-Python 3.6.5
-```
-
-Deactivate the virtual environment:
-
-```bash
-$ deactivate
-```
-
-### Install Flask
-
-Within the activated environment, use the following command to install Flask:
-
-```bash
-$ pip install --upgrade pip
-$ pip install Flask
-Successfully installed Flask-1.0.1 Jinja2-2.10 MarkupSafe-1.0 Werkzeug-0.14.1 click-6.7 itsdangerous-0.24
-```
-
-### Prepare git repo
-
-- [Best Practice for virtualenv and git repo](http://libzx.so/main/learning/2016/03/13/best-practice-for-virtualenv-and-git-repos.html)
-- [Is it bad to have my virtualenv directory inside my git repository?](https://stackoverflow.com/a/6590783)
-
-```bash
-$ echo "/venv/" >> .gitignore
-$ pip freeze > requirements.txt
-$ git init
-$ git add .
-$ git commit -m "initial commit"
-```
-
-`requirements.txt` the looks like this:
-
-```
-click==6.7
-Flask==1.0.1
-itsdangerous==0.24
-Jinja2==2.10
-MarkupSafe==1.0
-Werkzeug==0.14.1
-```
-
-Deployment would then go somehow like this:
-
-```bash
-$ git pull
-$ python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
-```
-
-### Upgrading pip packages
-
-- [A `pip` hack to upgrade all your Python packages](https://hackernoon.com/a-pip-hack-to-upgrade-all-your-python-packages-492658c49681)
-- [Upgrading all packages with pip](https://stackoverflow.com/a/3452888)
-
-You may list your installed packages and outdated ones like this:
-
-```bash
-(venv)$ pip list
-(venv)$ pip list --outdated
-```
-
-Use the following hack to upgrade all packages:
-
-```bash
-(venv)$ pip list --outdated --format=freeze | grep -v '^\-e' | cut -d = -f 1  | xargs -n1 pip install -U
-```
-
-then, you might want to merge `freeze` output into your `requirements.txt` (don't put all dependencies in there!):
-
-```bash
-(venv)$ pip freeze — local
-```
+See [Documentation](docs/documentation.md) for more information.

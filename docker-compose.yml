@@ -19,5 +19,6 @@ services:
     # volumes:
     #   - .:/app
     ports:
-      - '8443:8443'
+      # - '8090:8090'
+      - '8080:8080'
     restart: always
