@@ -41,7 +41,8 @@ class DatabaseTests(unittest.TestCase):
     def test_escape_string(self):
         self.database.db = MagicMock()
         self.database.escape_string('teststring')
-        self.database.db.converter.escape.assert_called_with('teststring')
+        # self.database.db.converter.escape.assert_called_with('teststring')
+        self.database.db._cmysql.escape_string.assert_called_with('teststring')
 
     def test_get_username(self):
         self.database.escape_string = MagicMock(return_value='testaddress@example.com')

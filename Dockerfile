@@ -1,12 +1,18 @@
 FROM python:3.7-buster
 
+RUN apt-get update \
+    && apt-get install -y apt-utils \
+    && apt-get -y dist-upgrade \
+    && apt-get install -y netcat lsb-release
+
 ## Install percona-server-client (instead of Debian's default-mysql-client)
 ## mysql_config_editor is part of libperconaserverclient20-dev package
-RUN wget -O /usr/src/percona-release.deb https://repo.percona.com/apt/percona-release_0.1-6.stretch_all.deb \
+RUN wget -O /usr/src/percona-release.deb https://repo.percona.com/apt/percona-release_latest.$(lsb_release -sc)_all.deb \
   && dpkg -i /usr/src/percona-release.deb \
+  && percona-release setup ps80 \
   && apt-get update \
-  && export DEBIAN_FRONTEND=noninteractive \
-  && apt-get install -q -y percona-server-client-5.7 libperconaserverclient20-dev netcat
+  && export DEBIAN_FRONTEND=noninteractive
+RUN apt-get install -q -y percona-server-client percona-server-common libperconaserverclient21-dev
 
 RUN touch /var/log/uwsgi-req.log /var/log/uwsgi-err.log
 
