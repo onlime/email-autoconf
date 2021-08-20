@@ -18,17 +18,16 @@ along with email-autoconf. If not, see <https://www.gnu.org/licenses/>.
 """
 import setuptools
 
-from email_autoconf import IDENTIFIER
-from email_autoconf import VERSION
+from email_autoconf import IDENTIFIER, __version__, __author__
 
 with open('README.md', 'r') as f:
     readme = f.read()
 
 setuptools.setup(
     name=IDENTIFIER,
-    version=VERSION,
-    author='Philip Iezzi',
-    author_email='philip@onlime.ch',
+    version=__version__,
+    author=__author__,
+    author_email='info@onlime.ch',
     description='Mail client autoconfiguration service',
     long_description=readme,
     long_description_content_type='text/markdown',
