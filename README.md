@@ -3,7 +3,7 @@
 email-autoconf is a Python package to provide a simple but feature-rich way to automatically configure your customers email client.
 email-autoconf supports two work modes. One is with a database in which it can lookup usernames and display names and the other is without a database.
 
-## Quick-Start
+## QUICKSTART
 
 1. Check out the repository `git clone ...` 
 2. Create the venv with `python3 -m venv venv`
@@ -20,3 +20,10 @@ email-autoconf supports two work modes. One is with a database in which it can l
 We recommend to use an Apache or Nginx in front of this uWSGI server for example to provide HTTPS support.
 
 See [Documentation](docs/documentation.md) for more information.
+
+## About email-autoconf
+
+The project is hosted on [GitLab](https://gitlab.com/onlime/email-autoconf).
+Please use the project's [issue tracker](https://gitlab.com/onlime/email-autoconf/issues) if you find bugs.
+
+email-autoconf was written by [Philip Iezzi @piezzi](https://gitlab.com/piezzi) and [Martin Wittwer @wittwer-it](https://gitlab.com/wittwer-it) for [Onlime GmbH](https://www.onlime.ch).
