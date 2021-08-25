@@ -1,18 +1,18 @@
-#SENTRY_CONFIG = {
-#    'enabled': True,
-#    'dsn': 'https://******@sentry.io/1234567',
-#    'environment': 'prod'
-#}
+# SENTRY_CONFIG = {
+#     'enabled': True,
+#     'dsn': 'https://******@sentry.io/1234567',
+#     'environment': 'prod'
+# }
 
 DB_TYPE = 'mysql'
 DB_HOST = '127.0.0.1'
 DB_PORT = '3306'
 DB_NAME = 'email-autoconf'
-DB_USER = 'root'
-DB_PASSWORD = '1234'
+DB_USER = 'email-autoconf'
+DB_PASSWORD = '************'
 
-SELECT_USERNAME = "SELECT `dest` FROM `mailmap` WHERE `address` = '%a';"
-SELECT_DISPLAY_NAME = "SELECT `display_name` FROM `mailaccounts` WHERE `username` = '%u';"
+SELECT_USERNAME = "SELECT `dest` FROM `mailmap` WHERE `address` = '%a'"
+SELECT_DISPLAY_NAME = "SELECT `display_name` FROM `mailaccounts` WHERE `username` = '%u'"
 
 IMAP_SERVER_HOSTNAME = 'imap.example.com'
 POP3_SERVER_HOSTNAME = 'pop.example.com'

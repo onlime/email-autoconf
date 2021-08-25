@@ -1,10 +1,12 @@
-## INSTALL (TL;DR)
+## (LEGACY) Setup Dev Environment
+
+> This documentation is only used as legacy dev notes. For a production setup, please consult [documentation.md](documentation.md) instead!
 
 Install and run email-autoconf in dev environment:
 
 ```bash
 $ apt install python3
-$ git clone git@gitlab.onlime.ch:onlime/email-autoconf.git
+$ git clone git@gitlab.com:onlime/email-autoconf.git
 $ cd email-autoconf
 $ python3 -m venv venv
 $ . venv/bin/activate

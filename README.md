@@ -1,15 +1,18 @@
-# email-autoconf: Simple configuration of your email clients
+# email-autoconf: Simple mail client configuration
 
-email-autoconf is a Python package to provide a simple but feature-rich way to automatically configure your customers email client.
+email-autoconf is a Python package to provide a simple but feature-rich way to automatically configure your customers email client. It unites methods for automated mailbox configuration from Apple's [Mobileconfig](https://support.apple.com/de-de/guide/profile-manager/pmdbd71ebc9/mac), Microsoft's [Autodiscover](https://docs.microsoft.com/en-us/exchange/architecture/client-access/autodiscover) and Mozilla's [Autoconfig](https://wiki.mozilla.org/Thunderbird:Autoconfiguration) in one tool.
+
 email-autoconf supports two work modes. One is with a database in which it can lookup usernames and display names and the other is without a database.
 
 ## QUICKSTART
 
-1. Check out the repository `git clone ...` 
+> **See [Documentation](docs/documentation.md) for more information!**
+
+1. Clone the repository `git clone https://gitlab.com/onlime/email-autoconf.git` 
 2. Create the venv with `python3 -m venv venv`
 2. Activate the venv with `. venv/bin/activate`
 3. Install required Python modules: `pip install -r requirements.txt`
-4. Copy the example config in `instance/settings.py_example` to `instance/settings.py` and edit it to match your needs:
+4. Copy the example config from `instance/settings.py_example` to `instance/settings.py` and edit it to match your needs:
     1. Enter DB settings if needed otherwise comment it out.
     2. Adjust the SQL query or comment it out if one or both aren't needed.
     3. Change the server names to reflect your mail system
@@ -19,7 +22,15 @@ email-autoconf supports two work modes. One is with a database in which it can l
 
 We recommend to use an Apache or Nginx in front of this uWSGI server for example to provide HTTPS support.
 
-See [Documentation](docs/documentation.md) for more information.
+## Documentation
+
+Detailed documentation is available here: **[docs/documentation.md](docs/documentation.md)**
+
+## Automx2 vs. email-autoconf
+
+[email-autoconf](https://gitlab.com/onlime/email-autoconf) is meant to be a simpler and more flexible alternative to [automx2](https://automx.org) (GitHub: [rseichter/automx2](https://github.com/rseichter/automx2)). Back in Feb 2020, when we started with this project, automx2 was still in its early stages and did not allow us to easily set up a database backend for mailaccount username lookups.
+
+But in the meantime, automx2 has greatly evolved and might be the better option for you. It's your choice.
 
 ## About email-autoconf
 
