@@ -4,6 +4,8 @@
 
 ## Installation
 
+> **NOTE:** In below result examples, we use `example.org` as company infrastructure domain where you run **email-autoconf**, and `example.com` as customer domain which is hosted by you.
+
 First, install some required packages, e.g. on Debian Linux:
 
 ```bash
@@ -36,11 +38,11 @@ DB_PASSWORD = '************'
 SELECT_USERNAME = "SELECT `dest` FROM `mailmap` WHERE `address` = '%a'"
 SELECT_DISPLAY_NAME = "SELECT `display_name` FROM `mailaccounts` WHERE `username` = '%u'"
 
-IMAP_SERVER_HOSTNAME = 'imap.example.com'
-POP3_SERVER_HOSTNAME = 'pop.example.com'
-SMTP_SERVER_HOSTNAME = 'smtp.example.com'
+IMAP_SERVER_HOSTNAME = 'imap.example.org'
+POP3_SERVER_HOSTNAME = 'pop.example.org'
+SMTP_SERVER_HOSTNAME = 'smtp.example.org'
 
-EMAIL_PROVIDER = 'example.com'
+EMAIL_PROVIDER = 'example.org'
 ```
 
 For all possible options, consult *Configuration* section below.
@@ -76,7 +78,7 @@ It is possible to configure email-autoconf within the file `instance/settings.py
 Environment variables could be handed over if you add them in front of the `uwsgi` command, like this:
 
 ```bash
-$ SMTP_SERVER=smtp.example.com uwsgi --yaml uwsgi-http.yml --yaml uwsgi-http-instance.yml
+$ SMTP_SERVER=smtp.example.org uwsgi --yaml uwsgi-http.yml --yaml uwsgi-http-instance.yml
 ```
 
 Settings for the uWSGI instance could be done in a `.yml` file which you then use in the start command. We recommend to consult the documentation on [Configuring uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/Configuration.html) for more details about the uWSGI configuration.
@@ -113,7 +115,11 @@ Settings for the uWSGI instance could be done in a `.yml` file which you then us
 
 ## Systemd Service
 
-We recommend to run email-autoconf as a Systemd service. The following setup has been proved working on a Debian Linux (tested on Debian 10 Buster).
+We recommend to run email-autoconf as a Systemd service for production. The following setup has been proved working on a Debian Linux (tested on Debian 10 Buster).
+
+> **IMPORTANT: Don’t run as `root`!**
+>
+> If you use a port number greater than 1024 (I suggest port 3032), the application does not require super user privileges when running. It also does not need to be installed as root. It is recommended that you create a user account specifically for  email-autoconf, but other unprivileged users will do as well.
 
 Create `/etc/systemd/system/email-autoconf.service`:
 
@@ -150,6 +156,25 @@ $ systemctl status email-autoconf.service
 
 email-autoconf should now in socket mode on port 3032 (as we have provided`uwsgi-socket-instance.yml` instance config in Systemd `ExecStart` command).
 
+## DNS Configuration
+
+On your companies infrastructure DNS zone (the domain you usually put into `EMAIL_PROVIDER` in your instance config), you should configure the following DNS resource records:
+
+```bind
+email-autoconf	IN	A	X.X.X.X. ; IP of the server running email-autoconf
+
+maildiscovery	IN	CNAME	email-autoconf.example.org.
+autoconfig	IN	CNAME	maildiscovery.example.org.
+autodiscover	IN	CNAME	maildiscovery.example.org.
+```
+
+On any customer domain, the following records should be configured:
+
+```
+autoconfig	300	IN	CNAME	maildiscovery.example.org.
+_autodiscover._tcp	300	IN	SRV	0 0 443 maildiscovery.example.org.
+```
+
 ## Reverse Proxy
 
 To simplify SSL handling and protect the uWSGI server, we strongly recommend to use some sort of reverse proxy in front of email-autoconf. Below you can find config examples for Apache and Nginx.
@@ -169,25 +194,25 @@ Apache vitual hosts to proxy requests to the email-autoconf uWSGI server could l
 
 ```apache
 <VirtualHost *:80>
-    ServerName autoconfig.example.com
+    ServerName autoconfig.example.org
     ServerAlias autoconfig.*
-    ServerAlias maildiscovery.example.com maildiscovery.*
-    ServerAlias autodiscover.example.com autodiscover.*
+    ServerAlias maildiscovery.example.org maildiscovery.*
+    ServerAlias autodiscover.example.org autodiscover.*
     ErrorLog ${APACHE_LOG_DIR}/email_autoconf_error.log
     CustomLog ${APACHE_LOG_DIR}/email_autoconf_access.log combined
-    ServerAdmin hostmaster@example.com
+    ServerAdmin hostmaster@example.org
     
     ProxyPass / uwsgi://127.0.0.1:3032/
 </VirtualHost>
 
 <VirtualHost *:443>
-    ServerName autoconfig.example.com
+    ServerName autoconfig.example.org
     ServerAlias autoconfig.*
-    ServerAlias maildiscovery.example.com maildiscovery.*
-    ServerAlias autodiscover.example.com autodiscover.*
+    ServerAlias maildiscovery.example.org maildiscovery.*
+    ServerAlias autodiscover.example.org autodiscover.*
     SSLEngine on
-    SSLCertificateKeyFile /etc/letsencrypt/live/maildiscovery.example.com/privkey.pem
-    SSLCertificateFile /etc/letsencrypt/live/maildiscovery.example.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/maildiscovery.example.org/privkey.pem
+    SSLCertificateFile /etc/letsencrypt/live/maildiscovery.example.org/fullchain.pem
     ErrorLog ${APACHE_LOG_DIR}/email_autoconf_error.log
     CustomLog ${APACHE_LOG_DIR}/email_autoconf_access.log combined
     ServerAdmin hostmaster@example.com
@@ -204,10 +229,7 @@ For Nginx a config like this should work:
 ```nginx
 server {
     listen 80;
-    server_name autoconfig.example.com autoconfig.* maildiscovery.* autodiscovery.* autodiscover.*;
-
-    root /var/www/;
-
+    server_name autoconfig.example.org autoconfig.* maildiscovery.* autodiscovery.* autodiscover.*;
     location / {
         proxy_pass http://127.0.0.1:3032/;
     }
@@ -215,16 +237,125 @@ server {
 
 server {
     listen 443 ssl;
-    server_name autoconfig.example.com autoconfig.* maildiscovery.* autodiscovery.* autodiscover.*;
-
-    ssl_certificate_key /etc/letsencrypt/live/maildiscovery.example.com/privkey.pem;
-    ssl_certificate /etc/letsencrypt/live/maildiscovery.example.com/fullchain.pem;
+    server_name autoconfig.example.org autoconfig.* maildiscovery.* autodiscovery.* autodiscover.*;
+    ssl_certificate_key /etc/letsencrypt/live/maildiscovery.example.org/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/maildiscovery.example.org/fullchain.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
-
     location / {
         proxy_pass http://127.0.0.1:3032/;
     }
 }
+```
+
+Check if email-autoconf is running (presents a nice splash screen with Onlime logo): https://maildiscovery.example.org/
+
+## Testing
+
+### email_autoconf_test.py
+
+Use `scripts/email_autoconf_test.py` helper script to test any self-hosted or external email address. Make sure you execute that script under your `venv` which is correctly set up as described in above installation section:
+
+```bash
+$ cd /var/www/email-autoconf
+$ . venv/bin/activate
+(venv)$ cd scripts
+(venv)$ python3 email_autoconf_test.py demo@example.com
+```
+
+Sample result (full XML output for all 3 protocols Mozilla Autoconfig, Microsoft Autodiscover, Apple Mobileconfig):
+
+```xml
+Testing Autoconfig
+Try https://autoconfig.example.org/mail/config-v1.1.xml?emailaddress=demo@example.com
+Autoconfig content:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<clientConfig version="1.1">
+    <emailProvider id="example.org">
+      <domain>example.com</domain>
+      <displayName>demo@example.com</displayName>
+      <incomingServer type="imap">
+         <hostname>imap.example.org</hostname>
+         <port>993</port>
+         <socketType>SSL</socketType>
+         <authentication>password-cleartext</authentication>
+         <username>demo_example_com</username>
+      </incomingServer>
+      <incomingServer type="pop3">
+         <hostname>pop.example.org</hostname>
+         <port>995</port>
+         <socketType>SSL</socketType>
+         <authentication>password-cleartext</authentication>
+         <username>demo_example_com</username>
+      </incomingServer>
+      <outgoingServer type="smtp">
+         <hostname>smtp.example.org</hostname>
+         <port>465</port>
+         <socketType>SSL</socketType>
+         <username>demo_example_com</username>
+         <authentication>password-cleartext</authentication>
+         <useGlobalPreferredServer>no</useGlobalPreferredServer>
+      </outgoingServer>
+    </emailProvider>
+</clientConfig>
+
+---
+Testing Autodiscover
+Try https://maildiscovery.example.org/autodiscover/autodiscover.xml
+Autodiscover content:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/responseschema/2006">
+  <Response xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a">
+    <User>
+      <DisplayName>demo@example.com</DisplayName>
+    </User>
+    <Account>
+      <AccountType>email</AccountType>
+      <Action>settings</Action>
+      <Protocol>
+        <Type>IMAP</Type>
+        <Server>imap.example.org</Server>
+        <Port>993</Port>
+        <SPA>off</SPA>
+        <Encryption>Auto</Encryption>
+        <SSL>on</SSL>
+        <AuthRequired>on</AuthRequired>
+        <DomainRequired>off</DomainRequired>
+        <LoginName>demo_example_com</LoginName>
+      </Protocol>
+      <Protocol>
+        <Type>POP3</Type>
+        <Server>pop.example.org</Server>
+        <Port>995</Port>
+        <SPA>off</SPA>
+        <Encryption>Auto</Encryption>
+        <SSL>on</SSL>
+        <AuthRequired>on</AuthRequired>
+        <DomainRequired>off</DomainRequired>
+        <LoginName>demo_example_com</LoginName>
+      </Protocol>
+      <Protocol>
+        <Type>SMTP</Type>
+        <Server>smtp.example.org</Server>
+        <Port>587</Port>
+        <SPA>off</SPA>
+        <Encryption>Auto</Encryption>
+        <SSL>on</SSL>
+        <AuthRequired>on</AuthRequired>
+        <UsePOPAuth>on</UsePOPAuth>
+        <SMTPLast>off</SMTPLast>
+        <DomainRequired>off</DomainRequired>
+        <LoginName>demo_example_com</LoginName>
+      </Protocol>
+    </Account>
+  </Response>
+</Autodiscover>
+
+---
+Testing Mobileconfig
+Try https://autoconfig.example.org/email.mobileconfig?email=demo@example.com
+(...)
 ```
 
 ## Docker
