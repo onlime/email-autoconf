@@ -1,5 +1,5 @@
 """
-Copyright (C) 2020 Onlime GmbH <https://www.onlime.ch>
+Copyright (C) 2021 Onlime GmbH <https://www.onlime.ch>
 
 This file is part of email-autoconf.
 
@@ -18,7 +18,7 @@ along with email-autoconf. If not, see <https://www.gnu.org/licenses/>.
 """
 
 IDENTIFIER = 'email-autoconf'  # Do not change this!
-__version__ = '2020.4'
+__version__ = '2021.8'
 __author__ = 'Onlime GmbH'
 
 #import logging
