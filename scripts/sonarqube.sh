@@ -12,4 +12,4 @@ sonar-scanner \
     -Dsonar.test.inclusions=**/*_test.py \
     -Dsonar.exclusions=**/venv/** \
     -Dsonar.coverage.exclusions=src/openapi.py,src/wsgi.py,src/venv \
-    -Dsonar.python.coverage.reportPath=/root/src/coverage.xml
+    -Dsonar.python.coverage.reportPaths=/root/src/coverage.xml
