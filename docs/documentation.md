@@ -35,8 +35,8 @@ DB_NAME = 'email-autoconf'
 DB_USER = 'email-autoconf'
 DB_PASSWORD = '************'
 
-SELECT_USERNAME = "SELECT `dest` FROM `mailmap` WHERE `address` = '%a'"
-SELECT_DISPLAY_NAME = "SELECT `display_name` FROM `mailaccounts` WHERE `username` = '%u'"
+SELECT_USERNAME = "SELECT `dest` FROM `mailmap` WHERE `address` = %a"
+SELECT_DISPLAY_NAME = "SELECT `display_name` FROM `mailaccounts` WHERE `username` = %u"
 
 IMAP_SERVER_HOSTNAME = 'imap.example.org'
 POP3_SERVER_HOSTNAME = 'pop.example.org'

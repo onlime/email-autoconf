@@ -31,17 +31,6 @@ class Database (object):
         )
         self.cursor = self.db.cursor()
 
-    def escape_string(self, string: str):
-        """Escapes a string to not harm the database
-
-        Args:
-            string (str): String to be escaped
-
-        Returns:
-            str: The escaped string
-        """
-        return self.db.escape(string)
-
     def get_username(self, address: str, default_address: str = None):
         """Gets the user name from the database
 
@@ -57,8 +46,7 @@ class Database (object):
             return result
 
         self.logger.debug('Get username for "{}"'.format(address))
-        escaped_address = self.escape_string(address)
-        query = self.config["SELECT_USERNAME"].replace('%a', escaped_address)
+        query = self.config["SELECT_USERNAME"].replace('%a', self.db.escape(address))
         self.logger.debug(query)
         self.cursor.execute(query)
         username = self.cursor.fetchone()
@@ -84,8 +72,7 @@ class Database (object):
             return address
         
         self.logger.debug('Get display name for address "{}" and/or username "{}"'.format(address, username))
-        escaped_address = self.escape_string(address)
-        query = self.config["SELECT_DISPLAY_NAME"].replace('%u', username).replace('%a', escaped_address)
+        query = self.config["SELECT_DISPLAY_NAME"].replace('%u', self.db.escape(username)).replace('%a', self.db.escape(address))
         self.logger.debug(query)
         self.cursor.execute(query)
 

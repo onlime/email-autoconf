@@ -21,8 +21,8 @@ class DatabaseTests(unittest.TestCase):
             "DB_USER": "testuser",
             "DB_PASSWORD": "testpassword",
             "DB_NAME": "testdb",
-            "SELECT_USERNAME": "SELECT username FROM usertable WHERE address = '%a'",
-            "SELECT_DISPLAY_NAME": "SELECT displayname FROM usertable WHERE username = '%u'",
+            "SELECT_USERNAME": "SELECT username FROM usertable WHERE address = %a",
+            "SELECT_DISPLAY_NAME": "SELECT displayname FROM usertable WHERE username = %u",
         }
         self.database = database.Database(config, MagicMock())
 
@@ -38,14 +38,7 @@ class DatabaseTests(unittest.TestCase):
         )
         self.database.db.cursor.assert_called_with()
 
-    def test_escape_string(self):
-        self.database.db = MagicMock()
-        self.database.escape_string('teststring')
-        # self.database.db.converter.escape.assert_called_with('teststring')
-        self.database.db.escape.assert_called_with('teststring')
-
     def test_get_username(self):
-        self.database.escape_string = MagicMock(return_value='testaddress@example.com')
         self.database.cursor = MagicMock()
         username = self.database.get_username('testaddress@example.com')
         self.database.cursor.execute.assert_called_with("SELECT username FROM usertable WHERE address = 'testaddress@example.com'")
@@ -57,7 +50,6 @@ class DatabaseTests(unittest.TestCase):
         # self.assertEqual(username, 'testaddress3@example.com')
 
     def test_get_displayname(self):
-        self.database.escape_string = MagicMock(return_value='testaddress@example.com')
         self.database.cursor = MagicMock()
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.database.cursor.execute.assert_called_with("SELECT displayname FROM usertable WHERE username = 'testusername'")
@@ -66,6 +58,6 @@ class DatabaseTests(unittest.TestCase):
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.assertEqual(display_name, 'testaddress@example.com')
 
-        self.database.config["SELECT_DISPLAY_NAME"] = "SELECT displayname FROM usertable WHERE address = '%a'"
+        self.database.config["SELECT_DISPLAY_NAME"] = "SELECT displayname FROM usertable WHERE address = %a"
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.database.cursor.execute.assert_called_with("SELECT displayname FROM usertable WHERE address = 'testaddress@example.com'")
