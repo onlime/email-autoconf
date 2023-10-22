@@ -39,7 +39,9 @@ class DatabaseTests(unittest.TestCase):
         self.database.db.cursor.assert_called_with()
 
     def test_get_username(self):
+        self.database.connect_mysql() # we need a real db connection for db.escape() to work
         self.database.cursor = MagicMock()
+
         username = self.database.get_username('testaddress@example.com')
         self.database.cursor.execute.assert_called_with("SELECT username FROM usertable WHERE address = 'testaddress@example.com'")
         # TODO: do real db lookups and assert username
@@ -50,7 +52,9 @@ class DatabaseTests(unittest.TestCase):
         # self.assertEqual(username, 'testaddress3@example.com')
 
     def test_get_displayname(self):
+        self.database.connect_mysql() # we need a real db connection for db.escape() to work
         self.database.cursor = MagicMock()
+
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.database.cursor.execute.assert_called_with("SELECT displayname FROM usertable WHERE username = 'testusername'")
 
