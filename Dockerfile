@@ -3,7 +3,7 @@ FROM python:3.11-bookworm
 RUN apt-get update \
     && apt-get install -y apt-utils \
     && apt-get -y dist-upgrade \
-    && apt-get install -y netcat lsb-release
+    && apt-get install -y netcat-openbsd lsb-release
 
 ## Install percona-server-client (instead of Debian's default-mysql-client)
 ## mysql_config_editor is part of libperconaserverclient20-dev package
