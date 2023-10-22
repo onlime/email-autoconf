@@ -1,4 +1,4 @@
-from mysql import connector
+import pymysql
 
 class Database (object):
     """
@@ -18,19 +18,18 @@ class Database (object):
         if config["DB_TYPE"] == 'mysql': # pragma: no cover
             self.connect_mysql()
 
-
     def connect_mysql(self):
         """Connects to the specified MySQL database
         """
         self.logger.debug('Connecting to MySQL DB "{}" on "{}"'.format(self.config["DB_NAME"], self.config["DB_HOST"]))
-        self.db = connector.connect(
-            host=self.config["DB_HOST"],
-            port=self.config["DB_PORT"],
-            user=self.config["DB_USER"],
-            passwd=self.config["DB_PASSWORD"],
-            database=self.config["DB_NAME"]
+        self.db = pymysql.connect(
+            host=self.config['DB_HOST'],
+            port=int(self.config['DB_PORT']),
+            user=self.config['DB_USER'],
+            passwd=self.config['DB_PASSWORD'],
+            database=self.config['DB_NAME'],
         )
-        self.cursor = self.db.cursor(buffered=True)
+        self.cursor = self.db.cursor()
 
     def escape_string(self, string: str):
         """Escapes a string to not harm the database

@@ -17,7 +17,7 @@ class DatabaseTests(unittest.TestCase):
         config = {
             "DB_TYPE": "none",
             "DB_HOST": "testhost",
-            "DB_PORT": "3306",
+            "DB_PORT": 3306,
             "DB_USER": "testuser",
             "DB_PASSWORD": "testpassword",
             "DB_NAME": "testdb",
@@ -27,16 +27,16 @@ class DatabaseTests(unittest.TestCase):
         self.database = database.Database(config, MagicMock())
 
     def test_connect_mysql(self):
-        database.connector = MagicMock()
+        database.pymysql = MagicMock()
         self.database.connect_mysql()
-        database.connector.connect.assert_called_with(
+        database.pymysql.connect.assert_called_with(
             host="testhost",
+            port=3306,
             user="testuser",
             passwd="testpassword",
-            port="3306",
-            database="testdb"
+            database="testdb",
         )
-        self.database.db.cursor.assert_called_with(buffered=True)
+        self.database.db.cursor.assert_called_with()
 
     def test_escape_string(self):
         self.database.db = MagicMock()

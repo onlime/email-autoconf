@@ -30,7 +30,7 @@ Copy the example config from `instance/settings.py_example` to `instance/setting
 ```python
 DB_TYPE = 'mysql'
 DB_HOST = '127.0.0.1'
-DB_PORT = '3306'
+DB_PORT = 3306
 DB_NAME = 'email-autoconf'
 DB_USER = 'email-autoconf'
 DB_PASSWORD = '************'

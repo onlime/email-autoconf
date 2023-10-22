@@ -1,4 +1,4 @@
-FROM python:3.7-buster
+FROM python:3.11-bookworm
 
 RUN apt-get update \
     && apt-get install -y apt-utils \
@@ -12,7 +12,7 @@ RUN wget -O /usr/src/percona-release.deb https://repo.percona.com/apt/percona-re
   && percona-release setup ps80 \
   && apt-get update \
   && export DEBIAN_FRONTEND=noninteractive
-RUN apt-get install -q -y percona-server-client percona-server-common libperconaserverclient21-dev
+RUN apt-get install -q -y percona-server-client libperconaserverclient21-dev
 
 RUN touch /var/log/uwsgi-req.log /var/log/uwsgi-err.log
 
@@ -25,7 +25,8 @@ COPY requirements.txt ./
 
 ENV PYTHONDONTWRITEBYTECODE=1
 
-RUN pip install -r requirements.txt
+RUN pip install --upgrade pip
+RUN pip install --upgrade -r requirements.txt
 RUN pip install coverage
 
 ADD . /app/

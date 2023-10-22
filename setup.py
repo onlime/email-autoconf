@@ -1,5 +1,5 @@
 """
-Copyright (C) 2020 Onlime GmbH <https://www.onlime.ch>
+Copyright (C) 2020-2023 Onlime GmbH <https://www.onlime.ch>
 
 This file is part of email-autoconf.
 
@@ -51,7 +51,7 @@ setuptools.setup(
         'Flask>=1.1.1',
         'Jinja2>=2.11.1',
         'xmltodict>=0.12.0',
-        'mysql-connector>=2.2.9'
+        'PyMySQL>=1.1.0'
     ],
     python_requires='>=3.7',
 )

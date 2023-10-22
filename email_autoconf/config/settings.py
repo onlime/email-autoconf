@@ -13,7 +13,7 @@ SENTRY_CONFIG = {
 
 DB_TYPE = environ.get("DB_TYPE", default="none")
 DB_HOST = environ.get("DB_HOST", default="127.0.0.1")
-DB_PORT = environ.get("DB_PORT", default="3306")
+DB_PORT = environ.get("DB_PORT", default=3306)
 DB_NAME = environ.get("DB_NAME", default="email-autoconf")
 DB_USER = environ.get("DB_USER", default="root")
 DB_PASSWORD = environ.get("DB_PASS", default="")
