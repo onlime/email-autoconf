@@ -40,7 +40,7 @@ class Database (object):
         Returns:
             str: The escaped string
         """
-        return self.db.escape(string).decode('UTF-8')
+        return self.db.escape(string)
 
     def get_username(self, address: str, default_address: str = None):
         """Gets the user name from the database
