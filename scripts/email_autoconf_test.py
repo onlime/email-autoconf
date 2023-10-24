@@ -2,11 +2,11 @@
 
 import argparse
 import requests
-import socket
 from subprocess import check_output
 from urllib3.exceptions import InsecureRequestWarning
 
 requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
+
 
 class EmailAutoconfClient(object):
     """
@@ -22,7 +22,7 @@ class EmailAutoconfClient(object):
         server (array): Variable to store the server names to check against
     """
 
-    PROTOS = [ 'https', 'http' ]
+    PROTOS = ['https', 'http']
 
     def __init__(self, address: str, server: str = None):
         self.address = address
@@ -45,10 +45,10 @@ class EmailAutoconfClient(object):
             ]
         elif type == 'microsoft':
             servers = []
-            srv_entry = check_output([ 'dig', '+short', '-t', 'SRV', '_autodiscover._tcp.{}'.format(self.domain) ])
+            srv_entry = check_output(['dig', '+short', '-t', 'SRV', '_autodiscover._tcp.{}'.format(self.domain)])
             try:
                 servers.append(srv_entry.split()[3].decode('UTF-8')[:-1])
-            except:
+            except IndexError:
                 pass
 
             servers.append('autodiscover.{}'.format(self.domain))
@@ -57,7 +57,7 @@ class EmailAutoconfClient(object):
         else:  # pragma: no cover
             raise NotImplementedError
 
-    def do_thunderbird_lookup(self): # pragma: no cover
+    def do_thunderbird_lookup(self):  # pragma: no cover
         """Retrieves the Autoconfig for Thunderbird mail client
         """
         servers = self.find_servers('thunderbird') if self.server is None else self.server
@@ -76,7 +76,7 @@ class EmailAutoconfClient(object):
                     else:
                         print('Response code: {}'.format(response.status_code))
                     print()
-                except:
+                except:  # noqa: E722
                     response = None
             if response is not None and response.status_code == 200:
                 break
@@ -91,7 +91,7 @@ class EmailAutoconfClient(object):
         print('---')
         print()
 
-    def do_microsoft_lookup(self): # pragma: no cover
+    def do_microsoft_lookup(self):  # pragma: no cover
         """Retrieves the Autodiscover for Microsoft mail clients
         """
         servers = self.find_servers('microsoft') if self.server is None else self.server
@@ -103,14 +103,16 @@ class EmailAutoconfClient(object):
         <EMailAddress>{}</EMailAddress>
     </Request>
 </Autodiscover>""".format(self.address)
-        
+
         print('Testing Autodiscover')
         for server in servers:
             for proto in self.PROTOS:
                 try:
                     url = '{}://{}/autodiscover/autodiscover.xml'.format(proto, server)
                     print('Try {}'.format(url))
-                    response = requests.post(url, data=request, headers={'Content-Type': 'application/xml'}, allow_redirects=False, verify=False)
+                    response = requests.post(
+                        url, data=request, headers={'Content-Type': 'application/xml'}, allow_redirects=False, verify=False
+                    )
                     if response.status_code == 200:
                         break
                     elif response.status_code == 301 or response.status_code == 302:
@@ -118,7 +120,7 @@ class EmailAutoconfClient(object):
                     else:
                         print('Response code: {}'.format(response.status_code))
                     print()
-                except:
+                except:  # noqa: E722
                     response = None
             if response is not None and response.status_code == 200:
                 break
@@ -133,7 +135,7 @@ class EmailAutoconfClient(object):
         print('---')
         print()
 
-    def do_mobile_lookup(self): # pragma: no cover
+    def do_mobile_lookup(self):  # pragma: no cover
         """Retrieves the Mobileconfig for iPhones
         """
         servers = self.find_servers('thunderbird') if self.server is None else self.server
@@ -152,7 +154,7 @@ class EmailAutoconfClient(object):
                     else:
                         print('Response code: {}'.format(response.status_code))
                     print()
-                except:
+                except:  # noqa: E722
                     response = None
             if response is not None and response.status_code == 200:
                 break
@@ -167,7 +169,8 @@ class EmailAutoconfClient(object):
         print('---')
         print()
 
-if __name__ == "__main__": # pragma: no cover
+
+if __name__ == "__main__":  # pragma: no cover
     parser = argparse.ArgumentParser()
     parser.add_argument("address", help='Mailaddress of which you like to test the autoconfiguration')
     parser.add_argument("--server", help='Ask this server instead of the default ones', default=None)

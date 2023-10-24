@@ -22,6 +22,7 @@ $ git clone https://gitlab.com/onlime/email-autoconf.git
 $ cd email-autoconf
 $ python3 -m venv venv
 $ . venv/bin/activate
+$ pip install --upgrade pip
 $ pip install -r requirements.txt
 ```
 
@@ -356,6 +357,33 @@ Autodiscover content:
 Testing Mobileconfig
 Try https://autoconfig.example.org/email.mobileconfig?email=demo@example.com
 (...)
+```
+
+## Development
+
+### PEP8 Linting & Formatting
+
+To comply Python code style as much as possible with [PEP8](https://peps.python.org/pep-0008/) you can use [YAPF](https://github.com/google/yapf) for formatting and [Flake8](https://flake8.pycqa.org) for linting:
+
+```bash
+$ . venv/bin/activate
+(venv)$ pip install yapf
+(venv)$ pip install flake8
+
+(venv)$ yapf -i --recursive --exclude=venv .
+(venv)$ flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics --exclude=venv
+```
+
+We have the following `.style.yapf` in place:
+
+```ini
+[style]
+based_on_style = pep8
+COLUMN_LIMIT = 127
+DEDENT_CLOSING_BRACKETS = True
+COALESCE_BRACKETS = True
+ALLOW_MULTILINE_DICTIONARY_KEYS = True
+SPLIT_BEFORE_FIRST_ARGUMENT = False
 ```
 
 ## Docker

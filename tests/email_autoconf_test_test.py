@@ -1,9 +1,10 @@
 import unittest
 from scripts import email_autoconf_test
-from unittest.mock import MagicMock, call
+from unittest.mock import MagicMock
+
 
 class EmailAutoconfTestTests(unittest.TestCase):
-    
+
     @classmethod
     def setUpClass(cls):
         pass
@@ -11,7 +12,7 @@ class EmailAutoconfTestTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         pass
-    
+
     def setUp(self):
         self.client = email_autoconf_test.EmailAutoconfClient('testaddress@example.com')
 

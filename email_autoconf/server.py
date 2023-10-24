@@ -14,6 +14,7 @@ from uuid import uuid4
 app = create_app()
 views = Views(app.config)
 
+
 # Index
 @app.route('/', methods=['GET'])
 def index():
@@ -28,10 +29,10 @@ def index():
                 description: Default index page
     """
     assets = Environment(app)
-    less = Bundle('css/normalize.css', 'css/layout.css', 'css/common.css',
-        filters='cssmin', output='screen.css')
+    less = Bundle('css/normalize.css', 'css/layout.css', 'css/common.css', filters='cssmin', output='screen.css')
     assets.register('css_all', less)
     return render_template('landing.html')
+
 
 @app.route('/mail/config-v1.1.xml', methods=['GET'])
 def autoconfiguration():
@@ -91,7 +92,7 @@ def autodiscover():
     response = make_response(views.render_view('Autodiscover.xml.j2', address, username, display_name))
     response.headers["Content-Type"] = "application/xml"
     return response
-    
+
 
 @app.route('/email.mobileconfig', methods=['GET'])
 def mobileconf():

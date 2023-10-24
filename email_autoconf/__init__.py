@@ -21,8 +21,8 @@ IDENTIFIER = 'email-autoconf'  # Do not change this!
 __version__ = '2021.8'
 __author__ = 'Onlime GmbH'
 
-#import logging
-# 
+# import logging
+#
 # log = logging.getLogger(__name__)
 # _handler = logging.StreamHandler()
 # _handler.setFormatter(logging.Formatter())

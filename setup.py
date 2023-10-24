@@ -47,11 +47,6 @@ setuptools.setup(
         'Operating System :: OS Independent',
         'Programming Language :: Python :: 3',
     ],
-    install_requires=[
-        'Flask>=1.1.1',
-        'Jinja2>=2.11.1',
-        'xmltodict>=0.12.0',
-        'PyMySQL>=1.1.0'
-    ],
+    install_requires=['Flask>=3.0.0', 'Jinja2>=2.11.1', 'xmltodict>=0.13.0', 'PyMySQL>=1.1.0'],
     python_requires='>=3.7',
 )

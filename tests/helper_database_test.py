@@ -1,7 +1,8 @@
 import unittest
-from unittest.mock import MagicMock, call
+from unittest.mock import MagicMock
 
 from email_autoconf.helper import database
+
 
 class DatabaseTests(unittest.TestCase):
 
@@ -39,11 +40,13 @@ class DatabaseTests(unittest.TestCase):
         self.database.db.cursor.assert_called_with()
 
     def test_get_username(self):
-        self.database.connect_mysql() # we need a real db connection for db.escape() to work
+        self.database.connect_mysql()  # we need a real db connection for db.escape() to work
         self.database.cursor = MagicMock()
 
-        username = self.database.get_username('testaddress@example.com')
-        self.database.cursor.execute.assert_called_with("SELECT username FROM usertable WHERE address = 'testaddress@example.com'")
+        self.database.get_username('testaddress@example.com')
+        self.database.cursor.execute.assert_called_with(
+            "SELECT username FROM usertable WHERE address = 'testaddress@example.com'"
+        )
         # TODO: do real db lookups and assert username
         # self.assertEqual(username, 'testuser')
 
@@ -52,7 +55,7 @@ class DatabaseTests(unittest.TestCase):
         # self.assertEqual(username, 'testaddress3@example.com')
 
     def test_get_displayname(self):
-        self.database.connect_mysql() # we need a real db connection for db.escape() to work
+        self.database.connect_mysql()  # we need a real db connection for db.escape() to work
         self.database.cursor = MagicMock()
 
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
@@ -64,4 +67,6 @@ class DatabaseTests(unittest.TestCase):
 
         self.database.config["SELECT_DISPLAY_NAME"] = "SELECT displayname FROM usertable WHERE address = %a"
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
-        self.database.cursor.execute.assert_called_with("SELECT displayname FROM usertable WHERE address = 'testaddress@example.com'")
+        self.database.cursor.execute.assert_called_with(
+            "SELECT displayname FROM usertable WHERE address = 'testaddress@example.com'"
+        )

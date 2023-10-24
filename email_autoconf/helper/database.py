@@ -1,6 +1,7 @@
 import pymysql
 
-class Database (object):
+
+class Database(object):
     """
     The Database object represents the connection to the database
 
@@ -15,7 +16,7 @@ class Database (object):
         self.config = config
         self.logger = logger
 
-        if config["DB_TYPE"] == 'mysql': # pragma: no cover
+        if config["DB_TYPE"] == 'mysql':  # pragma: no cover
             self.connect_mysql()
 
     def connect_mysql(self):
@@ -50,7 +51,7 @@ class Database (object):
         self.logger.debug(query)
         self.cursor.execute(query)
         username = self.cursor.fetchone()
-        if username is None: # pragma: no cover
+        if username is None:  # pragma: no cover
             self.logger.info('Did not find the username for address "{}". Returning address "{}"'.format(address, address))
             return address
         else:
@@ -70,16 +71,23 @@ class Database (object):
         if self.config["SELECT_DISPLAY_NAME"] is None:
             self.logger.debug('Fetching display name is disabled. Returning "{}" as display name.'.format(address))
             return address
-        
+
         self.logger.debug('Get display name for address "{}" and/or username "{}"'.format(address, username))
-        query = self.config["SELECT_DISPLAY_NAME"].replace('%u', self.db.escape(username)).replace('%a', self.db.escape(address))
+        query = self.config["SELECT_DISPLAY_NAME"].replace('%u',
+                                                           self.db.escape(username)).replace('%a', self.db.escape(address))
         self.logger.debug(query)
         self.cursor.execute(query)
 
         display_name = self.cursor.fetchone()
-        if display_name is None: # pragma: no cover
-            self.logger.info('Did not find the display name for address "{}" and/or username "{}". Returning address "{}"'.format(address, username, address))
+        if display_name is None:  # pragma: no cover
+            self.logger.info(
+                'Did not find the display name for address "{}" and/or username "{}". Returning address "{}"'.format(
+                    address, username, address
+                )
+            )
             return address
         else:
-            self.logger.debug('Found display name "{}" for address "{}" and/or username "{}"'.format(display_name[0], address, username))
+            self.logger.debug(
+                'Found display name "{}" for address "{}" and/or username "{}"'.format(display_name[0], address, username)
+            )
             return display_name[0]
