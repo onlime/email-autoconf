@@ -252,7 +252,7 @@ Check if email-autoconf is running (presents a nice splash screen with Onlime lo
 
 ## Testing
 
-### email_autoconf_test.py
+### Lookups with `email_autoconf_test.py`
 
 Use `scripts/email_autoconf_test.py` helper script to test any self-hosted or external email address. Make sure you execute that script under your `venv` which is correctly set up as described in above installation section:
 
@@ -358,6 +358,20 @@ Testing Mobileconfig
 Try https://autoconfig.example.org/email.mobileconfig?email=demo@example.com
 (...)
 ```
+
+### Running tests locally
+
+You can run all the tests on you local development machine with this steps:
+
+1. Clone the repository git clone https://gitlab.com/onlime/email-autoconf.git` 
+2. Create the venv with `python3 -m venv venv`
+3. Activate the venv with `. venv/bin/activate`
+4. Install required Python modules: `pip install -r requirements.txt`
+5. Run the DB docker container `docker-compose up -d db` (currently not needed)
+6. Import the testing SQL `cat docker/email-autoconf.sql | mysql -u root -h 127.0.0.1 -P 33060 email-autoconf` (currently not needed)
+7. Run the tests `python3 tests.py`
+
+> **NOTE:** Steps 5-6 are currently not needed as we don't do any real-world database testing, only mocking the connection.
 
 ## Development
 
