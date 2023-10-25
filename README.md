@@ -10,15 +10,15 @@ email-autoconf supports two work modes. One is with a database in which it can l
 
 1. Clone the repository `git clone https://gitlab.com/onlime/email-autoconf.git` 
 2. Create the venv with `python3 -m venv venv`
-2. Activate the venv with `. venv/bin/activate`
-3. Install required Python modules: `pip install -r requirements.txt`
-4. Copy the example config from `instance/settings.py_example` to `instance/settings.py` and edit it to match your needs:
+3. Activate the venv with `. venv/bin/activate`
+4. Install required Python modules: `pip install -r requirements.txt`
+5. Copy the example config from `instance/settings.py_example` to `instance/settings.py` and edit it to match your needs:
     1. Enter DB settings if needed otherwise comment it out.
     2. Adjust the SQL query or comment it out if one or both aren't needed.
     3. Change the server names to reflect your mail system
     4. Change the provider setting to whatever you need.
-5. Run the instance with `uwsgi --yaml uwsgi-http.yml --yaml uwsgi-http-instance.yml`
-6. Try it with `curl localhost:8080/mail/config-v1.1.xml?emailaddress=testaddress@example.com`
+6. Run the instance with `uwsgi --yaml uwsgi-http.yml --yaml uwsgi-http-instance.yml`
+7. Try it with `curl localhost:8080/mail/config-v1.1.xml?emailaddress=testaddress@example.com`
 
 We recommend to use an Apache or Nginx in front of this uWSGI server for example to provide HTTPS support.
 
