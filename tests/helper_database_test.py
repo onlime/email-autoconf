@@ -58,6 +58,7 @@ class DatabaseTests(unittest.TestCase):
         self.database.connect_mysql()  # we need a real db connection for db.escape() to work
         self.database.cursor = MagicMock()
 
+        self.database.db.escape = MagicMock(return_value="'testusername'")
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.database.cursor.execute.assert_called_with("SELECT displayname FROM usertable WHERE username = 'testusername'")
 
@@ -65,6 +66,7 @@ class DatabaseTests(unittest.TestCase):
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.assertEqual(display_name, 'testaddress@example.com')
 
+        self.database.db.escape = MagicMock(return_value="'testaddress@example.com'")
         self.database.config["SELECT_DISPLAY_NAME"] = "SELECT displayname FROM usertable WHERE address = %a"
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.database.cursor.execute.assert_called_with(
