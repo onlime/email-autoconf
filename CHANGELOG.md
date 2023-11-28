@@ -1,6 +1,10 @@
 # CHANGELOG
 
-## [2021.x (Unreleased)](https://gitlab.com/onlime/email-autoconf/compare/2021.8...main)
+## [2023.x (Unreleased)](https://gitlab.com/onlime/email-autoconf/compare/2023.11...main)
+
+## [2023.11 (2023-11-28)](https://gitlab.com/onlime/email-autoconf/compare/2023.10...2023.11)
+
+- Added `cryptography` requirement (fixes `RuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods`)
 
 ## [2023.10 (2023-10-25)](https://gitlab.com/onlime/email-autoconf/compare/2021.8...2023.10)
 
