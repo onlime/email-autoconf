@@ -1,19 +1,22 @@
-FROM python:3.11-bookworm
-# FROM --platform=linux/amd64 python:3.11-bookworm
+FROM python:3.13-trixie
+# FROM --platform=linux/amd64 python:3.13-trixie
+
+ENV PYTHONDONTWRITEBYTECODE=1
 
 RUN apt-get update \
-    && apt-get install -y apt-utils \
-    && apt-get -y dist-upgrade \
-    && apt-get install -y netcat-openbsd lsb-release
+    && apt-get install -y --no-install-recommends netcat-openbsd lsb-release curl gpgv
 
-## Install percona-server-client (instead of Debian's default-mysql-client)
-## mysql_config_editor is part of libperconaserverclient20-dev package
-RUN wget -O /usr/src/percona-release.deb https://repo.percona.com/apt/percona-release_latest.$(lsb_release -sc)_all.deb \
-  && dpkg -i /usr/src/percona-release.deb \
-  && percona-release setup ps80 \
-  && apt-get update \
-  && export DEBIAN_FRONTEND=noninteractive
-RUN apt-get install -q -y percona-server-client libperconaserverclient21-dev
+# Install percona-server-client (instead of Debian's default-mysql-client)
+# see https://docs.percona.com/percona-server/8.4/apt-repo.html
+# (mysql_config_editor is part of libperconaserverclient22-dev package)
+RUN curl -O https://repo.percona.com/apt/percona-release_latest.generic_all.deb \
+  && dpkg -i percona-release_latest.generic_all.deb \
+  && percona-release setup ps-84-lts \
+  && rm -f percona-release_latest.generic_all.deb
+RUN apt-get update \
+    && apt-get install -q -y --no-install-recommends \
+        percona-server-client libperconaserverclient22-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN touch /var/log/uwsgi-req.log /var/log/uwsgi-err.log
 
@@ -24,11 +27,9 @@ WORKDIR /app
 
 COPY requirements.txt ./
 
-ENV PYTHONDONTWRITEBYTECODE=1
-
-RUN pip install --upgrade pip
-RUN pip install --upgrade -r requirements.txt
-RUN pip install coverage
+RUN pip install --upgrade pip \
+  && pip install --no-cache-dir -r requirements.txt \
+  && pip install --no-cache-dir coverage
 
 ADD . /app/
 
