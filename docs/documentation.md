@@ -367,7 +367,7 @@ You can run all the tests on you local development machine with this steps:
 2. Create the venv with `python3 -m venv venv`
 3. Activate the venv with `. venv/bin/activate`
 4. Install required Python modules: `pip install -r requirements.txt`
-5. Run the DB docker container `docker-compose up -d db` (currently not needed)
+5. Run the DB docker container `docker compose up -d db` (currently not needed)
 6. Import the testing SQL `cat docker/email-autoconf.sql | mysql -u root -h 127.0.0.1 -P 33060 email-autoconf` (currently not needed)
 7. Run the tests `python3 tests.py`
 
@@ -408,7 +408,7 @@ It is also possible to run email-autoconf as Docker container.
 
 To run this in a Docker container you need the following steps:
 
-1. Build the Docker image: `docker-compose build`
+1. Build the Docker image: `docker compose build`
 2. Run the image with the needed environment variables:
 ```bash
 $ docker run -d -e IMAP_SERVER_HOSTNAME=imap.example.com -e POP3_SERVER_HOSTNAME=pop.example.com -e SMTP_SERVER_HOSTNAME=smtp.example.com -p 8080:8080 --name email-autoconf email-autoconf
