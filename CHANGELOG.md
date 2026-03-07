@@ -1,6 +1,10 @@
 # CHANGELOG
 
-## [2023.x (Unreleased)](https://gitlab.com/onlime/email-autoconf/compare/2023.11...main)
+## [2026.x (Unreleased)](https://gitlab.com/onlime/email-autoconf/compare/2026.03...main)
+
+## [2026.03 (2026-03-07)](https://gitlab.com/onlime/email-autoconf/compare/2023.11...2026.03)
+
+- Close database connection after every request
 
 ## [2023.11 (2023-11-28)](https://gitlab.com/onlime/email-autoconf/compare/2023.10...2023.11)
 

@@ -8,4 +8,4 @@ PyMySQL==1.1.*
 xmltodict==1.0.*
 uwsgi==2.0.31.*
 requests==2.32.*
-sentry-sdk[flask]==2.49.*
+sentry-sdk[flask]==2.54.*
