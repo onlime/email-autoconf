@@ -32,6 +32,19 @@ class Database(object):
         )
         self.cursor = self.db.cursor()
 
+    def close(self):
+        """Closes the database connection"""
+        if hasattr(self, "cursor") and self.cursor:
+                self.cursor.close()
+        if hasattr(self, "db") and self.db:
+                self.db.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
+
     def get_username(self, address: str, default_address: str = None):
         """Gets the user name from the database
 

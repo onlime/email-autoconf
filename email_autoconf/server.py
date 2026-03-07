@@ -49,9 +49,10 @@ def autoconfiguration():
     address = request.args.get('emailaddress', 'dummy@example.com')
     if '@' not in address:
         return 'No email address in `emailaddress` parameter.', 400
-    database = Database(app.config, app.logger)
-    username = database.get_username(address, '%EMAILADDRESS%')
-    display_name = '%EMAILADDRESS%' if address == 'dummy@example.com' else database.get_displayname(address, username)
+
+    with Database(app.config, app.logger) as database:
+        username = database.get_username(address, '%EMAILADDRESS%')
+        display_name = '%EMAILADDRESS%' if address == 'dummy@example.com' else database.get_displayname(address, username)
 
     response = make_response(views.render_view('config-v1.1.xml.j2', address, username, display_name))
     response.headers["Content-Type"] = "application/xml"
@@ -85,9 +86,9 @@ def autodiscover():
     if '@' not in address:
         return 'No email address in request.', 400
 
-    database = Database(app.config, app.logger)
-    username = database.get_username(address)
-    display_name = database.get_displayname(address, username)
+    with Database(app.config, app.logger) as database:
+        username = database.get_username(address)
+        display_name = database.get_displayname(address, username)
 
     response = make_response(views.render_view('Autodiscover.xml.j2', address, username, display_name))
     response.headers["Content-Type"] = "application/xml"
@@ -111,9 +112,11 @@ def mobileconf():
         return 'No `email` parameter provided.', 400
     if '@' not in address:
         return 'No address provided in `email` parameter.', 400
-    database = Database(app.config, app.logger)
-    username = database.get_username(address)
-    display_name = database.get_displayname(address, username)
+
+    with Database(app.config, app.logger) as database:
+        username = database.get_username(address)
+        display_name = database.get_displayname(address, username)
+
     uuid = str(uuid4())
 
     response = make_response(views.render_view('email.mobileconfig.j2', address, username, display_name, uuid))
