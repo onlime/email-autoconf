@@ -5,6 +5,8 @@
 ## [2026.03 (2026-03-07)](https://gitlab.com/onlime/email-autoconf/compare/2023.11...2026.03)
 
 - Close database connection after every request
+- Upgraded to Flask 3.1
+- Updated testing / Docker images to `python:3.13-trixie`, `percona/percona-server:8.4` (Percona for MySQL Server 8.4)
 
 ## [2023.11 (2023-11-28)](https://gitlab.com/onlime/email-autoconf/compare/2023.10...2023.11)
 
