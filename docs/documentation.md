@@ -12,7 +12,7 @@ First, install some required packages, e.g. on Debian Linux:
 # Python3 packages for venv
 $ apt install python3-venv python3-pip python3-dev
 # uWSGI requirements
-$ apt install libssl-dev libpcre3-dev
+$ apt install build-essential libssl-dev libpcre2-dev
 ```
 
 Clone the repo, set up venv, and install required Python modules:

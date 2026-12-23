@@ -1,3 +1,5 @@
+import re
+
 import pymysql
 
 
@@ -45,6 +47,26 @@ class Database(object):
     def __exit__(self, exc_type, exc_value, traceback):
         self.close()
 
+    def build_query(self, query: str, address: str, username: str = None):
+        """Replaces the placeholders of a configured SELECT query with escaped values
+
+        All placeholders are replaced in a single pass, so that a placeholder inside an already
+        inserted value (e.g. an email address containing `%a`) is never replaced again. Doing this
+        in consecutive passes allows SQL injection.
+
+        Args:
+            query (str): The query which may contain the placeholders `%a` (address) and `%u` (username)
+            address (str): The value for `%a`
+            username (str): The value for `%u`, which is left untouched if `None`
+
+        Returns:
+            str: The query with all placeholders replaced
+        """
+        values = {'%a': self.db.escape(address)}
+        if username is not None:
+            values['%u'] = self.db.escape(username)
+        return re.sub('%[au]', lambda match: values.get(match.group(0), match.group(0)), query)
+
     def get_username(self, address: str, default_address: str = None):
         """Gets the user name from the database
 
@@ -60,7 +82,7 @@ class Database(object):
             return result
 
         self.logger.debug('Get username for "{}"'.format(address))
-        query = self.config["SELECT_USERNAME"].replace('%a', self.db.escape(address))
+        query = self.build_query(self.config["SELECT_USERNAME"], address)
         self.logger.debug(query)
         self.cursor.execute(query)
         username = self.cursor.fetchone()
@@ -86,8 +108,7 @@ class Database(object):
             return address
 
         self.logger.debug('Get display name for address "{}" and/or username "{}"'.format(address, username))
-        query = self.config["SELECT_DISPLAY_NAME"].replace('%u',
-                                                           self.db.escape(username)).replace('%a', self.db.escape(address))
+        query = self.build_query(self.config["SELECT_DISPLAY_NAME"], address, username)
         self.logger.debug(query)
         self.cursor.execute(query)
 

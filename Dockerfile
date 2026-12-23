@@ -8,14 +8,13 @@ RUN apt-get update \
 
 # Install percona-server-client (instead of Debian's default-mysql-client)
 # see https://docs.percona.com/percona-server/8.4/apt-repo.html
-# (mysql_config_editor is part of libperconaserverclient22-dev package)
 RUN curl -O https://repo.percona.com/apt/percona-release_latest.generic_all.deb \
   && dpkg -i percona-release_latest.generic_all.deb \
   && percona-release setup ps-84-lts \
   && rm -f percona-release_latest.generic_all.deb
 RUN apt-get update \
     && apt-get install -q -y --no-install-recommends \
-        percona-server-client libperconaserverclient22-dev \
+        percona-server-client \
     && rm -rf /var/lib/apt/lists/*
 
 RUN touch /var/log/uwsgi-req.log /var/log/uwsgi-err.log

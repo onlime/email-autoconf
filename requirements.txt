@@ -1,11 +1,11 @@
-cryptography==46.0.*
+cryptography==51.0.*
 cssmin==0.2.*
 Flask==3.1.*
 Flask-Assets2==2.*
-GitPython==3.1.*
+GitPython==3.2.*
 blinker==1.9.*
-PyMySQL==1.1.*
-xmltodict==1.0.*
+PyMySQL==1.2.*,>=1.2.4
+xmltodict==1.1.*
 uwsgi==2.0.31.*
-requests==2.32.*
-sentry-sdk[flask]==2.54.*
+requests==2.34.*
+sentry-sdk[flask]==2.78.*

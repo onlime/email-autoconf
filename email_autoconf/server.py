@@ -83,7 +83,8 @@ def autodiscover():
         return 'Missing field in XML request body: {}'.format(error), 400
     if address is None:
         return '`EMailAddress` field is empty.', 400
-    if '@' not in address:
+    # xmltodict returns a list or dict if the element is repeated, nested or has attributes
+    if not isinstance(address, str) or '@' not in address:
         return 'No email address in request.', 400
 
     with Database(app.config, app.logger) as database:

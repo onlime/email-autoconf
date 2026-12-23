@@ -1,4 +1,7 @@
 import unittest
+from xml.etree import ElementTree
+from xml.sax.saxutils import escape
+
 from email_autoconf import server
 
 app = server.app
@@ -75,3 +78,29 @@ class ServerTests(unittest.TestCase):
         result = self.client.open('/email.mobileconfig', method='get')
         self.assertEqual(result.status_code, 400)
         self.assertRegex(result.data.decode(), 'No `email` parameter provided')
+
+    def test_values_are_escaped(self):
+        """The email address must not be able to add markup to the XML responses (cross-site scripting)"""
+        address = 'test@example.com</string><html xmlns="http://www.w3.org/1999/xhtml"><script>alert(1)</script></html>&\''
+        responses = {
+            'autoconfiguration': self.client.get('/mail/config-v1.1.xml', query_string={'emailaddress': address}),
+            'mobileconf': self.client.get('/email.mobileconfig', query_string={'email': address}),
+            'autodiscover': self.client.post(
+                '/autodiscover/autodiscover.xml',
+                data='<Autodiscover><Request><EMailAddress>{}</EMailAddress></Request></Autodiscover>'.format(escape(address))
+            ),
+        }
+        for name, response in responses.items():
+            with self.subTest(name):
+                self.assertEqual(response.status_code, 200)
+                self.assertNotIn('<script', response.data.decode())
+                values = [element.text for element in ElementTree.fromstring(response.data).iter()]
+                self.assertIn(address, values)
+
+    def test_autodiscover_multiple_addresses(self):
+        result = self.client.post(
+            '/autodiscover/autodiscover.xml',
+            data='<Autodiscover><Request><EMailAddress>@</EMailAddress><EMailAddress>x</EMailAddress></Request></Autodiscover>'
+        )
+        self.assertEqual(result.status_code, 400)
+        self.assertRegex(result.data.decode(), 'No email address in request')

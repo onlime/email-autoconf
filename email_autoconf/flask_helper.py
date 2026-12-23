@@ -13,6 +13,9 @@ def create_app(settings_override=None):
     """
     app = Flask(__name__, instance_relative_config=True)
 
+    # Always autoescape: By default, Flask only does so for templates ending in .html, .xml etc., but not for *.j2
+    app.jinja_env.autoescape = True
+
     app.config.from_object('email_autoconf.config.settings')
     app.config.from_pyfile('settings.py', silent=True)
 

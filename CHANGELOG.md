@@ -1,6 +1,19 @@
 # CHANGELOG
 
-## [2026.x (Unreleased)](https://gitlab.com/onlime/email-autoconf/compare/2026.03...main)
+## [2026.x (Unreleased)](https://gitlab.com/onlime/email-autoconf/compare/2026.12...main)
+
+## [2026.12 (2026-12-23)](https://gitlab.com/onlime/email-autoconf/compare/2026.03...2026.12)
+
+> **Security release.** Please upgrade, especially if you use `DB_TYPE = 'mysql'` with `%u` in `SELECT_DISPLAY_NAME`, as in `instance/settings.py_example`. If you cannot upgrade right away, set `SELECT_DISPLAY_NAME = None`.
+
+- **Security:** Fixed SQL injection through the email address, exploitable without a login if `SELECT_DISPLAY_NAME` contains `%u`. Reported by [kta1kri](https://github.com/kta1kri).
+- **Security:** Fixed cross-site scripting through the email address in all XML responses, by escaping all values in the templates #8 #9
+- **Security:** Upgraded PyMySQL to 1.2.4, which fixes further SQL injection issues in PyMySQL
+- Autodiscover: respond with status 400 to requests with more than one `EMailAddress`
+- Upgraded all pip packages: cryptography 51, GitPython 3.2, PyMySQL 1.2, requests 2.34, sentry-sdk 2.78, xmltodict 1.1
+- Minimum Python version is now 3.11
+- Fixed Docker build: removed `libperconaserverclient22-dev`, which is no longer installable
+- Fixed the required Debian packages in `docs/documentation.md` #4
 
 ## [2026.03 (2026-03-07)](https://gitlab.com/onlime/email-autoconf/compare/2023.11...2026.03)
 

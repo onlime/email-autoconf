@@ -1,6 +1,8 @@
 import unittest
 from unittest.mock import MagicMock
 
+from pymysql.converters import escape_string
+
 from email_autoconf.helper import database
 
 
@@ -71,4 +73,26 @@ class DatabaseTests(unittest.TestCase):
         display_name = self.database.get_displayname('testaddress@example.com', 'testusername')
         self.database.cursor.execute.assert_called_with(
             "SELECT displayname FROM usertable WHERE address = 'testaddress@example.com'"
+        )
+
+    def test_placeholder_in_value_is_not_replaced(self):
+        """A placeholder in the email address must not be replaced again (SQL injection)"""
+        self.database.db = MagicMock()
+        self.database.db.escape = lambda value: "'{}'".format(escape_string(value))
+        self.database.cursor = MagicMock()
+
+        address = " UNION SELECT password FROM usertable-- %a %u@x"
+        self.database.get_username(address)
+        self.database.cursor.execute.assert_called_with(
+            "SELECT username FROM usertable WHERE address = '{}'".format(address)
+        )
+        self.database.get_displayname(address, address)
+        self.database.cursor.execute.assert_called_with(
+            "SELECT displayname FROM usertable WHERE username = '{}'".format(address)
+        )
+
+        self.database.config["SELECT_DISPLAY_NAME"] = "SELECT displayname FROM usertable WHERE address = %a AND username = %u"
+        self.database.get_displayname("%u'@x", "%a'")
+        self.database.cursor.execute.assert_called_with(
+            "SELECT displayname FROM usertable WHERE address = '%u\\'@x' AND username = '%a\\''"
         )
