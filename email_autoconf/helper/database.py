@@ -37,9 +37,9 @@ class Database(object):
     def close(self):
         """Closes the database connection"""
         if hasattr(self, "cursor") and self.cursor:
-                self.cursor.close()
+            self.cursor.close()
         if hasattr(self, "db") and self.db:
-                self.db.close()
+            self.db.close()
 
     def __enter__(self):
         return self

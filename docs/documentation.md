@@ -1,7 +1,5 @@
 # email-autoconfig Documentation
 
-[[_TOC_]]
-
 ## Installation
 
 > **NOTE:** In below result examples, we use `example.org` as company infrastructure domain where you run **email-autoconf**, and `example.com` as customer domain which is hosted by you.
@@ -18,7 +16,7 @@ $ apt install build-essential libssl-dev libpcre2-dev
 Clone the repo, set up venv, and install required Python modules:
 
 ```bash
-$ git clone https://gitlab.com/onlime/email-autoconf.git
+$ git clone https://github.com/onlime/email-autoconf.git
 $ cd email-autoconf
 $ python3 -m venv venv
 $ . venv/bin/activate
@@ -363,7 +361,7 @@ Try https://autoconfig.example.org/email.mobileconfig?email=demo@example.com
 
 You can run all the tests on you local development machine with this steps:
 
-1. Clone the repository git clone https://gitlab.com/onlime/email-autoconf.git` 
+1. Clone the repository `git clone https://github.com/onlime/email-autoconf.git`
 2. Create the venv with `python3 -m venv venv`
 3. Activate the venv with `. venv/bin/activate`
 4. Install required Python modules: `pip install -r requirements.txt`

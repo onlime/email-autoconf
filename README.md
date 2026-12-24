@@ -8,7 +8,7 @@ email-autoconf supports two work modes. One is with a database in which it can l
 
 > **See [Documentation](docs/documentation.md) for more information!**
 
-1. Clone the repository `git clone https://gitlab.com/onlime/email-autoconf.git` 
+1. Clone the repository `git clone https://github.com/onlime/email-autoconf.git`
 2. Create the venv with `python3 -m venv venv`
 3. Activate the venv with `. venv/bin/activate`
 4. Install required Python modules: `pip install -r requirements.txt`
@@ -28,13 +28,12 @@ Detailed documentation is available here: **[docs/documentation.md](docs/documen
 
 ## Automx2 vs. email-autoconf
 
-[email-autoconf](https://gitlab.com/onlime/email-autoconf) is meant to be a simpler and more flexible alternative to [automx2](https://automx.org) (GitHub: [rseichter/automx2](https://github.com/rseichter/automx2)). Back in Feb 2020, when we started with this project, automx2 was still in its early stages and did not allow us to easily set up a database backend for mailaccount username lookups.
+[email-autoconf](https://github.com/onlime/email-autoconf) is meant to be a simpler and more flexible alternative to [automx2](https://automx.org) (GitHub: [rseichter/automx2](https://github.com/rseichter/automx2)). Back in Feb 2020, when we started with this project, automx2 was still in its early stages and did not allow us to easily set up a database backend for mailaccount username lookups.
 
 But in the meantime, automx2 has greatly evolved and might be the better option for you. It's your choice.
 
 ## About email-autoconf
 
-The project is hosted on [GitLab](https://gitlab.com/onlime/email-autoconf).
-Please use the project's [issue tracker](https://gitlab.com/onlime/email-autoconf/issues) if you find bugs.
+The project is hosted on [GitHub](https://github.com/onlime/email-autoconf). Please use the [issue tracker](https://github.com/onlime/email-autoconf/issues) if you find bugs, but report vulnerabilities [privately](SECURITY.md).
 
-email-autoconf was written by [Philip Iezzi @piezzi](https://gitlab.com/piezzi) and [Martin Wittwer @wittwer-it](https://gitlab.com/wittwer-it) for [Onlime GmbH](https://www.onlime.ch).
+email-autoconf was written by Philip Iezzi and [Martin Wittwer](https://www.wittwer-it.ch/) for [Onlime GmbH](https://www.onlime.ch).

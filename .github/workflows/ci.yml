@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '37 4 * * 1'  # weekly: new advisories (pip-audit) and packages that can no longer be installed
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt flake8
+      - run: flake8 . --max-complexity=10 --max-line-length=127
+      - run: python tests.py
+      - name: Known vulnerabilities in the dependencies
+        run: pip install pip-audit && pip-audit -r requirements.txt
+
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker compose build
+      - name: Import the database
+        run: docker compose run -e DB_HOST=db --rm web bash /app/docker/import-database.sh
+      - run: docker compose run -e DB_HOST=db --rm web python3 /app/tests.py

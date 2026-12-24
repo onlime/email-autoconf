@@ -1,5 +1,5 @@
 instance/settings.py
-.gitlab-ci.yml
+.github
 docker-compose.yml
 run-venv.sh
 venv

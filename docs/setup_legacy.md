@@ -6,7 +6,7 @@ Install and run email-autoconf in dev environment:
 
 ```bash
 $ apt install python3
-$ git clone git@gitlab.com:onlime/email-autoconf.git
+$ git clone https://github.com/onlime/email-autoconf.git
 $ cd email-autoconf
 $ python3 -m venv venv
 $ . venv/bin/activate
