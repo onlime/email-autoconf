@@ -1,7 +1,15 @@
 # CHANGELOG
 
-## [2026.x (Unreleased)](https://github.com/onlime/email-autoconf/compare/2026.12...main)
+## [2026.x (Unreleased)](https://github.com/onlime/email-autoconf/compare/2026.12.1...main)
 
+## [2026.12.1 (2026-12-24)](https://github.com/onlime/email-autoconf/compare/2026.12...2026.12.1)
+
+> If you use STARTTLS (`IMAP_SERVER_SSL` or `SMTP_SERVER_SSL` turned off), please upgrade. Accounts that were set up on Apple devices with the mobileconfig profile should be checked: SSL must be turned on.
+
+- Mobileconfig: with STARTTLS, the profile told Apple Mail not to use encryption
+- Mobileconfig: fixed the profile being refused by macOS, as `PayloadUUID` and `PayloadIdentifier` were used twice #3
+- Autodiscover: with STARTTLS, respond with `<Encryption>TLS</Encryption>` and `<SSL>off</SSL>` instead of `Auto` and `on` #5
+- Environment variables: `False`, `0`, `no` and `off` now turn a boolean parameter off, e.g. `IMAP_SERVER_SSL=False` #6
 - Minimum Python version is now 3.13 (Debian 13)
 - The project has moved from GitLab to [GitHub](https://github.com/onlime/email-autoconf). To get updates in an existing checkout, run `git remote set-url origin https://github.com/onlime/email-autoconf.git`.
 

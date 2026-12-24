@@ -18,7 +18,7 @@ along with email-autoconf. If not, see <https://www.gnu.org/licenses/>.
 """
 
 IDENTIFIER = 'email-autoconf'  # Do not change this!
-__version__ = '2026.12'
+__version__ = '2026.12.1'
 __author__ = 'Onlime GmbH'
 
 # import logging

@@ -15,14 +15,15 @@ class Views(object):
     def __init__(self, config: object):
         self.config = config
 
-    def render_view(self, view: str, address: str, username: str, display_name: str, uuid: str = None):
+    def render_view(self, view: str, address: str, username: str, display_name: str, uuid: str = None, email_uuid: str = None):
         """Renders the given template with the needed variables
 
         Args:
             view (str): Path to the template which should be rendered
             username (str): Username which should be used
             display_name (str): Display name which should be used
-            domain (str): Domain which should be used
+            uuid (str): UUID of the mobileconfig profile
+            email_uuid (str): UUID of the mail account in the mobileconfig profile, must differ from `uuid`
 
         Returns:
             object: The rendered template
@@ -45,5 +46,6 @@ class Views(object):
             smtp_port=self.config["SMTP_SERVER_PORT"],
             smtp_ssl=self.config["SMTP_SERVER_SSL"],
             smtp_global_preferred=self.config["SMTP_GLOBAL_PREFERRED"],
-            uuid=uuid
+            uuid=uuid,
+            email_uuid=email_uuid
         )

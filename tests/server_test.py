@@ -1,10 +1,14 @@
+import plistlib
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 from email_autoconf import server
 
 app = server.app
+
+STARTTLS = {'IMAP_SERVER_SSL': False, 'POP3_SERVER_SSL': False, 'SMTP_SERVER_SSL': False}
 
 
 class ServerTests(unittest.TestCase):
@@ -78,6 +82,43 @@ class ServerTests(unittest.TestCase):
         result = self.client.open('/email.mobileconfig', method='get')
         self.assertEqual(result.status_code, 400)
         self.assertRegex(result.data.decode(), 'No `email` parameter provided')
+
+    def test_mobileconf_unique_payloads(self):
+        """macOS refuses the profile if a PayloadUUID or PayloadIdentifier is used more than once"""
+        profile = plistlib.loads(self.client.get('/email.mobileconfig?email=testaddress@example.com').data)
+        payloads = [profile, *profile['PayloadContent']]
+        self.assertEqual(len(payloads), 2)
+        for key in ('PayloadUUID', 'PayloadIdentifier'):
+            with self.subTest(key):
+                self.assertEqual(len({payload[key] for payload in payloads}), 2)
+
+    def test_mobileconf_encryption(self):
+        """Apple Mail must encrypt the connection with STARTTLS as well"""
+        for name, config in {'SSL': {}, 'STARTTLS': STARTTLS}.items():
+            with self.subTest(name), patch.dict(app.config, config):
+                profile = plistlib.loads(self.client.get('/email.mobileconfig?email=testaddress@example.com').data)
+                account = profile['PayloadContent'][0]
+                self.assertIs(account['IncomingMailServerUseSSL'], True)
+                self.assertIs(account['OutgoingMailServerUseSSL'], True)
+
+    def test_autodiscover_encryption(self):
+        ns = '{http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a}'
+        cases = [
+            ({}, {'IMAP': ('Auto', 'on'), 'POP3': ('Auto', 'on'), 'SMTP': ('Auto', 'on')}),
+            (STARTTLS, {'IMAP': ('TLS', 'off'), 'POP3': ('TLS', 'off'), 'SMTP': ('TLS', 'off')}),
+            ({'SMTP_SERVER_SSL': False}, {'IMAP': ('Auto', 'on'), 'POP3': ('Auto', 'on'), 'SMTP': ('TLS', 'off')}),
+        ]
+        for config, expected in cases:
+            with self.subTest(config), patch.dict(app.config, config):
+                result = self.client.post(
+                    '/autodiscover/autodiscover.xml',
+                    data='<Autodiscover><Request><EMailAddress>testemail@example.com</EMailAddress></Request></Autodiscover>'
+                )
+                protocols = ElementTree.fromstring(result.data).iter(ns + 'Protocol')
+                self.assertEqual({
+                    protocol.findtext(ns + 'Type'): (protocol.findtext(ns + 'Encryption'), protocol.findtext(ns + 'SSL'))
+                    for protocol in protocols
+                }, expected)
 
     def test_values_are_escaped(self):
         """The email address must not be able to add markup to the XML responses (cross-site scripting)"""

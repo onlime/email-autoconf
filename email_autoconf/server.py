@@ -118,8 +118,12 @@ def mobileconf():
         username = database.get_username(address)
         display_name = database.get_displayname(address, username)
 
+    # macOS refuses profiles which use the same UUID more than once
     uuid = str(uuid4())
+    email_uuid = str(uuid4())
 
-    response = make_response(views.render_view('email.mobileconfig.j2', address, username, display_name, uuid))
+    response = make_response(
+        views.render_view('email.mobileconfig.j2', address, username, display_name, uuid, email_uuid)
+    )
     response.headers["Content-Type"] = "application/xml"
     return response

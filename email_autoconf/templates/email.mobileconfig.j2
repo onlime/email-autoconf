@@ -20,7 +20,7 @@
 			<key>IncomingMailServerPortNumber</key>
 			<integer>{{ imap_port }}</integer>
 			<key>IncomingMailServerUseSSL</key>
-			<{{ 'true' if imap_ssl else 'false' }}/>
+			<true/>{# also for STARTTLS, false would mean no encryption #}
 			<key>IncomingMailServerUsername</key>
 			<string>{{ username }}</string>
 			<key>OutgoingMailServerAuthentication</key>
@@ -30,7 +30,7 @@
 			<key>OutgoingMailServerPortNumber</key>
 			<integer>{{ smtp_port }}</integer>
 			<key>OutgoingMailServerUseSSL</key>
-			<{{ 'true' if smtp_ssl else 'false' }}/>
+			<true/>{# also for STARTTLS, false would mean no encryption #}
 			<key>OutgoingMailServerUsername</key>
 			<string>{{ username }}</string>
 			<key>OutgoingPasswordSameAsIncomingPassword</key>
@@ -40,11 +40,11 @@
 			<key>PayloadDisplayName</key>
 			<string>{{ display_name }}</string>
 			<key>PayloadIdentifier</key>
-			<string>{{ email_provider }}.autoconfig.{{ uuid }}</string>
+			<string>{{ email_provider }}.autoconfig.{{ uuid }}.email</string>
 			<key>PayloadType</key>
 			<string>com.apple.mail.managed</string>
 			<key>PayloadUUID</key>
-			<string>{{ uuid }}</string>
+			<string>{{ email_uuid }}</string>
 			<key>PayloadVersion</key>
 			<real>1</real>
 			<key>SMIMEEnablePerMessageSwitch</key>

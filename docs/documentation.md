@@ -79,8 +79,10 @@ It is possible to configure email-autoconf within the file `instance/settings.py
 Environment variables could be handed over if you add them in front of the `uwsgi` command, like this:
 
 ```bash
-$ SMTP_SERVER=smtp.example.org uwsgi --yaml uwsgi-http.yml --yaml uwsgi-http-instance.yml
+$ SMTP_SERVER_HOSTNAME=smtp.example.org SMTP_SERVER_SSL=False uwsgi --yaml uwsgi-http.yml --yaml uwsgi-http-instance.yml
 ```
+
+The values `False`, `0`, `no`, `off` or an empty value turn a boolean parameter off.
 
 Settings for the uWSGI instance could be done in a `.yml` file which you then use in the start command. We recommend to consult the documentation on [Configuring uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/Configuration.html) for more details about the uWSGI configuration.
 
