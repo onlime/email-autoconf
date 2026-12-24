@@ -4,6 +4,8 @@
 
 > **NOTE:** In below result examples, we use `example.org` as company infrastructure domain where you run **email-autoconf**, and `example.com` as customer domain which is hosted by you.
 
+email-autoconf requires Python 3.13 or newer (Debian 13).
+
 First, install some required packages, e.g. on Debian Linux:
 
 ```bash

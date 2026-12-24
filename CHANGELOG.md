@@ -2,6 +2,7 @@
 
 ## [2026.x (Unreleased)](https://github.com/onlime/email-autoconf/compare/2026.12...main)
 
+- Minimum Python version is now 3.13 (Debian 13)
 - The project has moved from GitLab to [GitHub](https://github.com/onlime/email-autoconf). To get updates in an existing checkout, run `git remote set-url origin https://github.com/onlime/email-autoconf.git`.
 
 ## [2026.12 (2026-12-23)](https://github.com/onlime/email-autoconf/compare/2026.03...2026.12)
