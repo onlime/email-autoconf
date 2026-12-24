@@ -9,6 +9,10 @@ updates:
         patterns: ['*']
     cooldown:
       default-days: 7
+    ignore:
+      # 3.x collects request bodies by default, i.e. email addresses. This has to be limited first.
+      - dependency-name: sentry-sdk
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: docker
     directory: /
