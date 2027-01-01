@@ -1,4 +1,4 @@
-FROM python:3.13-trixie
+FROM python:3.15-trixie
 # FROM --platform=linux/amd64 python:3.13-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1
